@@ -1,9 +1,10 @@
 import { inject, Service, signal } from '@angular/core';
 import { AccessRequest, AccessResponse, User } from '../models/authentication';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, timeout } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { Router } from '@angular/router';
+import { REQUEST_TIMEOUT_MS } from '../utils/application-status';
 
 const USER_KEY = 'user';
 const TOKEN_KEY = 'access_token';
@@ -59,6 +60,11 @@ export class AuthService {
     }
     register(data: AccessRequest): Observable<AccessResponse> {
         return this.http.post<AccessResponse>(`${environment.apiUrl}/register`, data, { params: { platform: 'web' } });
+    }
+    changePassword(data: { currentPassword: string; newPassword: string; confirmPassword: string }): Observable<string> {
+        // The reply is a plain sentence, so it is read as text.
+        return this.http.put(`${environment.apiUrl}/change-password`, data, { responseType: 'text' })
+            .pipe(timeout(REQUEST_TIMEOUT_MS));
     }
     logout(): void {
         this.clearToken();

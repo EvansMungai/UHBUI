@@ -5,9 +5,10 @@ import { MENU_CONFIGS, NavigationSection } from '../../../core/interfaces/Menu';
 import { ThemeToggle } from "../../components/theme-toggle/theme-toggle";
 import { ActivatedRoute, RouterLink, RouterOutlet } from '@angular/router';
 import { AuthService } from '../../../core/services/auth';
+import { ChatWidget } from '../../components/ChatWidget/chat-widget';
 
 @Component({
-  imports: [Breadcrumb, Menu, ThemeToggle, RouterOutlet, RouterLink],
+  imports: [Breadcrumb, Menu, ThemeToggle, RouterOutlet, RouterLink, ChatWidget],
   selector: 'app-web-part',
   styleUrl: './web-part.css',
   templateUrl: './web-part.html',

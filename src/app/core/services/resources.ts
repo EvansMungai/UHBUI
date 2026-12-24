@@ -34,6 +34,13 @@ export class Resources {
         return this.send(this.http.put(this.url('user-role', userName), null, { ...TEXT, params: { role } }));
     }
 
+    createSpecialUser(userName: string, password: string, role: string): Observable<string> {
+        return this.send(this.http.post(this.url('control'), { user: { userName, password }, role }, TEXT));
+    }
+    removeUser(userName: string): Observable<string> {
+        return this.send(this.http.delete(this.url('user', userName), TEXT));
+    }
+
     // The API stores capacity as text and rejects a number.
     private hostelBody(data: HostelData) {
         return { ...data, capacity: String(data.capacity) };

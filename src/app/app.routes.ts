@@ -20,7 +20,8 @@ export const routes: Routes = [
                     { path: 'application-details', title: 'My applications · UHB', data: { breadcrumb: 'My applications' }, loadComponent: () => import('./shared/features/student/application-details/application-details').then(m => m.ApplicationDetails) },
                     // Folded into the dashboard and My applications; old links land on the dashboard.
                     { path: 'accommodation-details', redirectTo: '', pathMatch: 'full' },
-                    { path: 'my-account', title: 'My account · UHB', data: { breadcrumb: 'My account' }, loadComponent: () => import('./shared/pages/user-details/user-details').then(m => m.UserDetails) }
+                    { path: 'my-account', title: 'My account · UHB', data: { breadcrumb: 'My account' }, loadComponent: () => import('./shared/pages/user-details/user-details').then(m => m.UserDetails) },
+                    { path: 'change-password', title: 'Change password · UHB', data: { breadcrumb: 'Change password' }, loadComponent: () => import('./shared/pages/change-password/change-password').then(m => m.ChangePassword) }
                 ]
             },
             {
@@ -28,7 +29,8 @@ export const routes: Routes = [
                     { path: '', title: 'Applications to review · UHB', loadComponent: () => import('./shared/features/housekeeper/review-applications/review-applications').then(m => m.ReviewApplications) },
                     { path: 'view-application/:id', title: 'Application · UHB', data: { breadcrumb: 'Application' }, loadComponent: () => import('./shared/features/housekeeper/view-application/view-application').then(m => m.ViewApplication) },
                     { path: 'successful-applications', title: 'Successful applications · UHB', data: { breadcrumb: 'Successful applications' }, loadComponent: () => import('./shared/features/housekeeper/successful-applications/successful-applications').then(m => m.SuccessfulApplications) },
-                    { path: 'my-account', title: 'My account · UHB', data: { breadcrumb: 'My account' }, loadComponent: () => import('./shared/pages/user-details/user-details').then(m => m.UserDetails) }
+                    { path: 'my-account', title: 'My account · UHB', data: { breadcrumb: 'My account' }, loadComponent: () => import('./shared/pages/user-details/user-details').then(m => m.UserDetails) },
+                    { path: 'change-password', title: 'Change password · UHB', data: { breadcrumb: 'Change password' }, loadComponent: () => import('./shared/pages/change-password/change-password').then(m => m.ChangePassword) }
                 ]
             },
             {
@@ -36,7 +38,8 @@ export const routes: Routes = [
                     { path: '', title: 'Rooms to allocate · UHB', loadComponent: () => import('./shared/features/matron/review-allocations/review-allocations').then(m => m.ReviewAllocations) },
                     { path: 'view-allocation/:id', title: 'Allocation · UHB', data: { breadcrumb: 'Allocation' }, loadComponent: () => import('./shared/features/matron/view-allocation/view-allocation').then(m => m.ViewAllocation) },
                     { path: 'allocated-rooms', title: 'Allocated rooms · UHB', data: { breadcrumb: 'Allocated rooms' }, loadComponent: () => import('./shared/features/matron/rooms-allocated/rooms-allocated').then(m => m.default) },
-                    { path: 'my-account', title: 'My account · UHB', data: { breadcrumb: 'My account' }, loadComponent: () => import('./shared/pages/user-details/user-details').then(m => m.UserDetails) }
+                    { path: 'my-account', title: 'My account · UHB', data: { breadcrumb: 'My account' }, loadComponent: () => import('./shared/pages/user-details/user-details').then(m => m.UserDetails) },
+                    { path: 'change-password', title: 'Change password · UHB', data: { breadcrumb: 'Change password' }, loadComponent: () => import('./shared/pages/change-password/change-password').then(m => m.ChangePassword) }
                 ]
             },
             {
@@ -45,7 +48,8 @@ export const routes: Routes = [
                     // Registration now happens on the hostels page; old links land there.
                     { path: 'resources', redirectTo: '', pathMatch: 'full' },
                     { path: 'change-user-role', title: 'Users and roles · UHB', data: { breadcrumb: 'Users and roles' }, loadComponent: () => import('./shared/features/administrator/change-user-role/change-user-role').then(m => m.ChangeUserRole) },
-                    { path: 'my-account', title: 'My account · UHB', data: { breadcrumb: 'My account' }, loadComponent: () => import('./shared/pages/user-details/user-details').then(m => m.UserDetails) }
+                    { path: 'my-account', title: 'My account · UHB', data: { breadcrumb: 'My account' }, loadComponent: () => import('./shared/pages/user-details/user-details').then(m => m.UserDetails) },
+                    { path: 'change-password', title: 'Change password · UHB', data: { breadcrumb: 'Change password' }, loadComponent: () => import('./shared/pages/change-password/change-password').then(m => m.ChangePassword) }
                 ]
             }
         ]

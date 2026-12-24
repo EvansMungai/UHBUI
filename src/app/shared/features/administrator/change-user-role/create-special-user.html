@@ -1,0 +1,53 @@
+<form [formRoot]="userForm" novalidate aria-labelledby="create-user-title" class="surface space-y-4 p-4 sm:p-6">
+    <div>
+        <h2 id="create-user-title" class="font-display text-xl font-bold">Create special user</h2>
+        <p class="mt-1 text-ink-soft dark:text-slate-300">For staff accounts. Students sign up themselves.</p>
+    </div>
+
+    <label class="block text-sm font-semibold">Username
+        <input type="text" [formField]="userForm.userName" autocomplete="off" class="control"
+            [attr.aria-invalid]="userForm.userName().touched() && userForm.userName().invalid()" />
+        @if (userForm.userName().touched() && userForm.userName().invalid()) {
+        <span class="field-problem">{{ userForm.userName().errors()[0].message }}</span>
+        }
+    </label>
+
+    <label class="block text-sm font-semibold">Password
+        <input type="password" [formField]="userForm.password" autocomplete="new-password" class="control"
+            aria-describedby="password-rules"
+            [attr.aria-invalid]="userForm.password().touched() && userForm.password().invalid()" />
+        @if (userForm.password().touched() && userForm.password().invalid()) {
+        <span class="field-problem">{{ userForm.password().errors()[0].message }}</span>
+        }
+    </label>
+    <p id="password-rules" class="text-sm text-ink-soft dark:text-slate-300">
+        At least 6 characters, with an uppercase letter, a lowercase letter, a digit and a special character.
+    </p>
+
+    <label class="block text-sm font-semibold">Role
+        <select [formField]="userForm.role" class="control"
+            [attr.aria-invalid]="userForm.role().touched() && userForm.role().invalid()">
+            <option value="">Choose a role</option>
+            @for (role of roles(); track role) {
+            <option [value]="role">{{ role }}</option>
+            }
+        </select>
+        @if (userForm.role().touched() && userForm.role().invalid()) {
+        <span class="field-problem">{{ userForm.role().errors()[0].message }}</span>
+        }
+    </label>
+    @if (!roles().length) {
+    <p role="alert">We could not load the list of roles.</p>
+    }
+
+    @if (error()) {
+    <p role="alert" class="font-semibold text-red-700 dark:text-red-300">{{ error() }}</p>
+    }
+
+    <div class="flex flex-wrap gap-3">
+        <button type="submit" [disabled]="saving()" class="btn-primary disabled:opacity-60">
+            {{ saving() ? 'Creating…' : 'Create user' }}
+        </button>
+        <button type="button" (click)="cancelled.emit()" [disabled]="saving()" class="btn-ghost min-h-11">Cancel</button>
+    </div>
+</form>

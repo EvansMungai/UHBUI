@@ -8,6 +8,13 @@
         }
     </div>
 
+    @if (creating()) {
+    <app-create-special-user [roles]="specialRoles()" [taken]="userNames()" (created)="created($event)"
+        (cancelled)="creating.set(false)" />
+    } @else if (!loading() && !failure()) {
+    <button type="button" (click)="startCreate()" class="btn-primary">Create special user</button>
+    }
+
     <p role="status" class="font-semibold" [class.sr-only]="!message()">{{ message() }}</p>
     @if (error()) {
     <p role="alert" class="font-semibold text-red-700 dark:text-red-300">{{ error() }}</p>
@@ -55,7 +62,33 @@
                     <button type="button" (click)="start(account.userName)" class="btn-link">
                         Change role<span class="sr-only"> of {{ account.userName }}</span>
                     </button>
+                    <button type="button" (click)="startRemove(account.userName)" [disabled]="saving()"
+                        class="btn-link !text-red-700 dark:!text-red-300">
+                        Remove<span class="sr-only"> {{ account.userName }}</span>
+                    </button>
                 </div>
+                @if (removing() === account.userName) {
+                <div class="inset-panel">
+                    @if (removeBlocker(account); as reason) {
+                    <p role="alert">{{ reason }}</p>
+                    <button type="button" (click)="removing.set('')" class="btn-link">Close</button>
+                    } @else {
+                    <p class="wrap-anywhere">
+                        Remove <strong>{{ account.userName }}</strong>? They will no longer be able to sign in. This cannot
+                        be undone.
+                        @if (account.roles.includes('Student')) {
+                        Their student record and applications are not deleted.
+                        }
+                    </p>
+                    <div class="mt-3 flex flex-wrap gap-3">
+                        <button type="button" (click)="remove(account)" [disabled]="saving()"
+                            class="btn-primary !bg-red-700 disabled:opacity-60">{{ saving() ? 'Removing…' : 'Remove account' }}</button>
+                        <button type="button" (click)="removing.set('')" [disabled]="saving()"
+                            class="btn-ghost min-h-11">Cancel</button>
+                    </div>
+                    }
+                </div>
+                }
                 @if (changing() === account.userName) {
                 <div class="inset-panel">
                     @if (blocker(account); as reason) {
