@@ -2,6 +2,23 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+@font-face {
+    font-family: "Bricolage Grotesque";
+    font-style: normal;
+    font-weight: 600 700;
+    font-display: swap;
+    src: url("/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Hanken Grotesk";
+    font-style: normal;
+    font-weight: 400 600;
+    font-display: swap;
+    src: url("/fonts/hanken-grotesk-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 @theme {
     --color-primary: #F8FAFC;
     --color-primary-alt: #171F2E;
@@ -13,4 +30,87 @@
     --color-base: #5DBEFF;
     --color-warn: #ff9000;
     --color-error: #ff6c75;
+
+    /* Landing additions: AA-safe strong accent and ink for text on light and dark grounds. */
+    --color-accent-strong: #0A6BA3;
+    --color-accent-strong-hover: #085780;
+    --color-ink: #12202F;
+    --color-ink-soft: #3D4F63;
+    /* App canvas: a quiet ink-blue tint, so colour on a surface means something. */
+    --color-canvas: #EEF3F7;
+    --color-canvas-alt: #0F1622;
+    --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+    :root { color-scheme: light; accent-color: var(--color-accent-strong); }
+    :root.dark, .dark { color-scheme: dark; accent-color: var(--color-accent); }
+    ::selection { background: var(--color-secondary); color: var(--color-ink); }
+    :where(a, button, summary, [tabindex]):focus-visible { outline: 3px solid var(--color-accent-strong); outline-offset: 2px; }
+    :where(.dark) :where(a, button, summary, [tabindex]):focus-visible { outline-color: var(--color-accent); }
+}
+
+@layer components {
+    .control {
+        @apply mt-1 block min-h-11 w-full rounded-lg border border-ink/30 bg-white px-3 text-[1rem] font-normal text-ink dark:border-white/30 dark:bg-primary-alt dark:text-white;
+    }
+    .control:read-only:not(select), .control:disabled { @apply bg-canvas dark:bg-white/5; }
+    .btn-link { @apply min-h-11 font-semibold text-accent-strong underline underline-offset-4 dark:text-accent; }
+    .field-problem { @apply block font-normal text-red-700 dark:text-red-300; }
+    .inset-panel { @apply mt-3 rounded-lg border border-ink/20 bg-canvas p-4 dark:border-white/20 dark:bg-white/5; }
+    .surface {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        border-radius: 1rem;
+        border: 1px solid rgb(18 32 47 / 0.1);
+        background: #fff;
+        box-shadow: 0 1px 2px rgb(18 32 47 / 0.06), 0 8px 24px -16px rgb(18 32 47 / 0.18);
+    }
+    :where(.dark) .surface {
+        border-color: rgb(255 255 255 / 0.1);
+        background: var(--color-primary-alt);
+    }
+    .btn-primary,
+    .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border-radius: 0.75rem;
+        padding: 0.75rem 1.25rem;
+        font-weight: 600;
+        font-size: 1rem;
+        line-height: 1.25;
+        transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-primary {
+        background-color: var(--color-accent-strong);
+        color: #fff;
+        box-shadow: 0 1px 2px rgb(10 40 70 / 0.2), 0 6px 14px -6px rgb(10 107 163 / 0.5);
+    }
+    .btn-primary:hover {
+        background-color: var(--color-accent-strong-hover);
+        transform: translateY(-1px);
+    }
+    .btn-ghost {
+        color: var(--color-ink);
+        box-shadow: inset 0 0 0 1.5px rgb(18 32 47 / 0.22);
+    }
+    .btn-ghost:hover {
+        background-color: rgb(18 32 47 / 0.06);
+    }
+    :where(.dark) .btn-ghost {
+        color: #eef4fa;
+        box-shadow: inset 0 0 0 1.5px rgb(238 244 250 / 0.3);
+    }
+    :where(.dark) .btn-ghost:hover {
+        background-color: rgb(238 244 250 / 0.08);
+    }
+    .btn-primary:focus-visible,
+    .btn-ghost:focus-visible {
+        outline: 3px solid var(--color-accent);
+        outline-offset: 3px;
+    }
 }

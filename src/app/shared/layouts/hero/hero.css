@@ -1,0 +1,37 @@
+.dot {
+    display: grid;
+    place-items: center;
+    height: 2rem;
+    width: 2rem;
+    flex: none;
+    border-radius: 9999px;
+}
+.dot-done { background: #0a6ba3; color: #fff; }
+.dot-active { background: #fff; border: 3px solid #0a6ba3; box-shadow: 0 0 0 5px rgb(10 107 163 / 0.18); }
+.dot-todo { background: transparent; border: 2px dashed #7a8aa0; }
+:host-context(.dark) .dot-active { background: #171f2e; border-color: #7cc7f2; box-shadow: 0 0 0 5px rgb(124 199 242 / 0.2); }
+:host-context(.dark) .dot-done { background: #33b0eb; color: #08202f; }
+:host-context(.dark) .dot-todo { border-color: #8fa0b5; }
+.line {
+    margin: 4px 0;
+    width: 2px;
+    flex: 1;
+    background: rgb(18 32 47 / 0.15);
+}
+:host-context(.dark) .line { background: rgb(255 255 255 / 0.2); }
+
+/* One authored moment: the card's steps settle in order, once. */
+@media (prefers-reduced-motion: no-preference) {
+    .status-card { animation: card-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .status-step { animation: step-in 600ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .step-1 { animation-delay: 250ms; }
+    .step-2 { animation-delay: 550ms; }
+    .step-3 { animation-delay: 850ms; }
+    .dot-active { animation: pulse-ring 2.4s ease-out 1.4s 2; }
+}
+@keyframes card-in { from { opacity: 0; transform: translateY(16px); } }
+@keyframes step-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgb(10 107 163 / 0.35); }
+    100% { box-shadow: 0 0 0 12px rgb(10 107 163 / 0); }
+}

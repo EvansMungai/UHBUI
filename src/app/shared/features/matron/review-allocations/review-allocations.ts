@@ -1,33 +1,75 @@
-import { Component } from '@angular/core';
-import { Card } from "../../../components/card/card";
-import { HttpErrorResponse, httpResource } from '@angular/common/http';
+import { Component, computed, inject, input, linkedSignal } from '@angular/core';
+import { httpResource } from '@angular/common/http';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ApplicationData } from '../../../../core/models/application';
 import { environment } from '../../../../../environments/environment';
-import { Table } from '../../../components/table/table';
-import { TableColumn } from '../../../../core/interfaces/Table';
+import { isNotFoundError, loadErrorMessage, REQUEST_TIMEOUT_MS } from '../../../../core/utils/application-status';
+import { allocationQueue, AllocationTab } from '../../../../core/utils/allocations';
+
+const PAGE_SIZE = 20;
+const TABS: { id: AllocationTab; label: string }[] = [
+  { id: 'waiting', label: 'Need a room' },
+  { id: 'allocated', label: 'Have a room' },
+];
 
 @Component({
-  imports: [Card, Table],
+  imports: [RouterLink],
   selector: 'app-review-allocations',
   styleUrl: './review-allocations.css',
   templateUrl: './review-allocations.html',
 })
 export class ReviewAllocations {
-  applicationResource = httpResource<ApplicationData[]>(() => {
-    return {
-      url: `${environment.apiUrl}/accepted-applications`,
-      method: 'GET'
-    }
-  });
-  applicationData = this.applicationResource.value;
+  private router = inject(Router);
+  private route = inject(ActivatedRoute);
 
-  tableColumns: TableColumn<ApplicationData>[] = [
-    { key: 'applicationPeriod', label: 'Application Period' },
-    { key: 'registrationNo', label: 'Registration Number' },
-    { key: 'status', label: 'Application Status' },
-    { key: 'preferredHostel', label: 'Preferred Hostel' }
-  ];
-  isNotFoundError(error: Error | null): boolean {
-    return error instanceof HttpErrorResponse && error.status === 404;
+  // Kept in the address, so going back from an application lands on the same place in the list.
+  readonly tab = input<string>();
+  readonly q = input<string>();
+  readonly hostel = input<string>();
+  readonly period = input<string>();
+  readonly page = input<string>();
+
+  readonly tabs = TABS;
+  readonly errorMessage = loadErrorMessage;
+
+  applicationResource = httpResource<ApplicationData[]>(() => ({ url: `${environment.apiUrl}/accepted-applications`, timeout: REQUEST_TIMEOUT_MS }));
+
+  applications = computed(() => this.applicationResource.hasValue() ? this.applicationResource.value() ?? [] : []);
+  // A 404 is how the API says "none".
+  failure = computed(() => {
+    const error = this.applicationResource.error();
+    return error && !isNotFoundError(error) ? error : undefined;
+  });
+
+  activeTab = computed<AllocationTab>(() => TABS.find(t => t.id === this.tab())?.id ?? 'waiting');
+  counts = computed(() => {
+    const allocated = this.applications().filter(a => a.roomNo).length;
+    return { waiting: this.applications().length - allocated, allocated };
+  });
+  filtering = computed(() => !!(this.q() || this.hostel() || this.period()));
+  results = computed(() => allocationQueue(this.applications(), this.activeTab(), { q: this.q(), hostel: this.hostel(), period: this.period() }));
+
+  hostels = computed(() => this.options(a => a.preferredHostel));
+  periods = computed(() => this.options(a => a.applicationPeriod));
+
+  totalPages = computed(() => Math.max(1, Math.ceil(this.results().length / PAGE_SIZE)));
+  currentPage = linkedSignal(() => Math.min(Math.max(1, Number(this.page()) || 1), this.totalPages()));
+  rows = computed(() => this.results().slice((this.currentPage() - 1) * PAGE_SIZE, this.currentPage() * PAGE_SIZE));
+  firstRow = computed(() => (this.currentPage() - 1) * PAGE_SIZE + 1);
+
+  queryParams = computed(() => ({
+    tab: this.tab() || null, q: this.q() || null, hostel: this.hostel() || null,
+    period: this.period() || null, page: this.currentPage() > 1 ? this.currentPage() : null,
+  }));
+
+  // Changing what is listed starts again from the first page.
+  show(params: { tab?: string | null; q?: string | null; hostel?: string | null; period?: string | null; page?: number | null }) {
+    this.router.navigate([], {
+      relativeTo: this.route, queryParams: { page: null, ...params }, queryParamsHandling: 'merge', replaceUrl: true,
+    });
+  }
+
+  private options(pick: (a: ApplicationData) => string): string[] {
+    return [...new Set(this.applications().map(pick).filter(Boolean))].sort();
   }
 }

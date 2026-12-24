@@ -1,9 +1,7 @@
-import { Component, inject, input } from '@angular/core';
-import { Card } from '../../components/card/card';
+import { Component, inject } from '@angular/core';
 import { AuthService } from '../../../core/services/auth';
 
 @Component({
-  imports: [Card],
   selector: 'app-user-details',
   styleUrl: './user-details.css',
   templateUrl: './user-details.html',

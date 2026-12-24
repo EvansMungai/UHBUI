@@ -5,24 +5,36 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { Router } from '@angular/router';
 
+const USER_KEY = 'user';
+const TOKEN_KEY = 'access_token';
+
+function readStoredUser(): User | null {
+    try {
+        const user = JSON.parse(sessionStorage.getItem(USER_KEY) ?? 'null');
+        return Array.isArray(user?.roles) ? user : null;
+    } catch {
+        return null;
+    }
+}
+
 @Service()
 export class AuthService {
-    private currentUser = signal<User | null>(null);
-    private token = signal<string | null>(null);
+    private currentUser = signal<User | null>(readStoredUser());
     private router = inject(Router);
     private http = inject(HttpClient);
 
     setToken(token: string): void {
-        // localStorage.setItem('access_token', token);
-        
+        sessionStorage.setItem(TOKEN_KEY, token);
     }
 
     getToken(): string | null {
-        return localStorage.getItem('access_token');
+        return sessionStorage.getItem(TOKEN_KEY);
     }
 
     setUser(user: User) {
         this.currentUser.set(user);
+        // Per tab: survives a reload, but is gone when a shared computer's tab is closed.
+        sessionStorage.setItem(USER_KEY, JSON.stringify(user));
     }
 
     getUser() {
@@ -39,7 +51,7 @@ export class AuthService {
     }
 
     clearToken(): void {
-        return localStorage.removeItem('access_token');
+        return sessionStorage.removeItem(TOKEN_KEY);
     }
 
     login(data: AccessRequest): Observable<AccessResponse> {
@@ -50,7 +62,10 @@ export class AuthService {
     }
     logout(): void {
         this.clearToken();
-        localStorage.removeItem('user');
+        this.currentUser.set(null);
+        sessionStorage.removeItem(USER_KEY);
+        // Unsent booking drafts hold disability and financial details.
+        Object.keys(sessionStorage).filter(key => key.startsWith('booking-draft:')).forEach(key => sessionStorage.removeItem(key));
         this.router.navigate(['/'])
     }
 

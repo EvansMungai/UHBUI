@@ -1,207 +1,184 @@
-<div
-  class="font-sans dark:text-white mt-4 flex-1 px-4 sm:px-9 py-4 sm:py-[30px] rounded-lg bg-primary dark:bg-primary-alt md:mt-6">
-  <div class="max-w-6xl mx-auto px-4 py-6">
-    <div class="rounded-lg shadow-md p-6">
-      @if (applicationResource.isLoading()) {
-      <div class="flex items-center space-x-2 text-accent">
-        <span class="animate-pulse">
-          <svg class="size-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
-            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-          </svg>
-          Loading application ... Please Wait
-        </span>
-      </div>
-      }
-      @else if (applicationResource.error(); as error) {
-      <div class="text-red-500 dark:text-error py-2">
-        <p class="flex items-center gap-1">
-          <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
-            <path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 8v5" />
-            <circle cx="12" cy="16.5" r="1" fill="currentColor" />
-          </svg>
-          Failed to load application details. Please try again.
-        </p>
+<div class="mx-auto w-full max-w-3xl space-y-6 text-ink dark:text-white">
+    <a routerLink="/uhb/housekeeper" queryParamsHandling="preserve"
+        class="inline-flex min-h-11 items-center font-semibold text-accent-strong underline underline-offset-4 dark:text-accent">
+        Back to applications
+    </a>
 
-        <button (click)="applicationResource.reload()" class="mt-2 text-sm underline text-accent font-medium">
-          Retry Connection
-        </button>
-      </div>
-      }
-      @else if (applicationData(); as application) {
-      <div class="space-y-6 dark:text-white">
-        <div class="flex justify-between items-center mb-6">
-          <h1 class="text-2xl font-bold text-gray-800 dark:text-white">Application Details</h1>
-          <span class="px-4 py-1 rounded-full text-sm font-semibold text-success">
-            {{ application?.status}}
-          </span>
-        </div>
+    <p role="status" class="font-semibold" [class.sr-only]="!saved()">{{ saved() }}</p>
 
-        <div class="mb-8">
-          <h3 class="text-lg font-semibold pb-2 border-b border-gray-200 mb-4">
-            Personal Information
-          </h3>
-          <div class="grid md:grid-cols-2 gap-4">
-            <div>
-              <span class="font-medium text-gray-600">Application ID:</span>
-              <span class="ml-2">{{ application?.applicationNo}}</span>
-            </div>
-            <div>
-              <span class="font-medium text-gray-600">Application Period:</span>
-              <span class="ml-2">{{ application?.applicationPeriod}}</span>
-            </div>
-            <div>
-              <span class="font-medium text-gray-600">Student ID:</span>
-              <span class="ml-2">{{application?.registrationNo}}</span>
-            </div>
-            <div>
-              <span class="font-medium text-gray-600">Gender:</span>
-              <span class="ml-2">{{studentData()?.gender}}</span>
-            </div>
-          </div>
+    @if (applicationResource.isLoading()) {
+    <div role="status" class="surface p-6">
+        <span class="sr-only">Loading application…</span>
+        <div class="space-y-3 animate-pulse motion-reduce:animate-none" aria-hidden="true">
+            <div class="h-4 w-40 rounded bg-ink/10 dark:bg-white/10"></div>
+            <div class="h-8 w-64 max-w-full rounded bg-ink/10 dark:bg-white/10"></div>
+            <div class="h-4 w-full max-w-md rounded bg-ink/10 dark:bg-white/10"></div>
         </div>
-
-        <div class="mb-8">
-          <h3 class="text-lg font-semibold pb-2 border-b border-gray-200 mb-4">
-            Needs Assessment Information
-          </h3>
-          <div class="grid md:grid-cols-2 gap-4">
-            <div>
-              <span class="font-medium text-gray-600">Disabled:</span>
-              <span class="ml-2">{{application?.disability}}</span>
-            </div>
-            <div>
-              <span class="font-medium text-gray-600">Disability Details:</span>
-              <span class="ml-2">{{application?.disabilityDetails || 'Not applicable'}}</span>
-            </div>
-            <div>
-              <span class="font-medium text-gray-600">Accommodated within university before:</span>
-              <span class="ml-2">{{application?.accommodatedBefore}}</span>
-            </div>
-            <div>
-              <span class="font-medium text-gray-600">Accommodation Period:</span>
-              <span class="ml-2">{{application?.accommodationPeriod || 'Not applicable'}}</span>
-            </div>
-            <div>
-              <span class="font-medium text-gray-600">Sponsored:</span>
-              <span class="ml-2">{{application?.isSponsored}}</span>
-            </div>
-            <div>
-              <span class="font-medium text-gray-600">Sponsor Details:</span>
-              <span class="ml-2">{{application?.sponsor || 'Not applicable'}}</span>
-            </div>
-            <div>
-              <span class="font-medium text-gray-600">Receives Helb:</span>
-              <span class="ml-2">{{application?.receivesHelb}}</span>
-            </div>
-            <div>
-              <span class="font-medium text-gray-600">Helb Amount:</span>
-              <span class="ml-2">{{application?.helbAmount || 'Not applicable'}}</span>
-            </div>
-            <div>
-              <span class="font-medium text-gray-600">Received Bursary Before:</span>
-              <span class="ml-2">{{application?.receivedBursary}}</span>
-            </div>
-            <div>
-              <span class="font-medium text-gray-600">Bursary Amount:</span>
-              <span class="ml-2">{{application?.bursaryAmount || 'Not applicable'}}</span>
-            </div>
-            <div>
-              <span class="font-medium text-gray-600">Work Study Benefits Before:</span>
-              <span class="ml-2">{{application?.workStudyBenefitsBefore}}</span>
-            </div>
-            <div>
-              <span class="font-medium text-gray-600">Work Study Period:</span>
-              <span class="ml-2">{{application?.workStudyPeriod || 'Not applicable'}}</span>
-            </div>
-            <div>
-              <span class="font-medium text-gray-600">Deferred before:</span>
-              <span class="ml-2">{{application?.specialExamsOnFinancialGrounds}}</span>
-            </div>
-            <div>
-              <span class="font-medium text-gray-600">Defer Period:</span>
-              <span class="ml-2">{{application?.specialExamPeriod || 'Not applicable'}}</span>
-            </div>
-          </div>
-          <div class="mt-4">
-            <span class="font-medium text-gray-600">Reasons for consideration:</span>
-            <span class="ml-2">{{application?.reasonsForConsideration}}</span>
-          </div>
-        </div>
-
-        <div class="mb-8">
-          <h3 class="text-lg font-semibold pb-2 border-b border-gray-200 mb-4">
-            Accommodation Preferences
-          </h3>
-          <div class="grid md:grid-cols-2 gap-4">
-            <div>
-              <span class="font-medium text-gray-600">Hostel Preference:</span>
-              <span class="ml-2">{{application.preferredHostel}} Hostel Residence</span>
-            </div>
-            <div>
-              <span class="font-medium text-gray-600">Hostel Type:</span>
-              <span class="ml-2">{{studentData()?.gender}} Hostel</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="my-8 rounded-md shadow-xl p-6">
-        <h3 class="text-lg font-semibold pb-2 border-b border-gray-200 mb-4">
-          Review Application
-        </h3>
-        <h3 class="text-lg font-semibold text-blue-600 mb-4">Review Application</h3>
-        <form id="reviewApplicationForm" [formRoot]="reviewApplicationForm">
-          <div class="grid md:grid-cols-2 gap-6 mb-4">
-            <div>
-              <label for="status" class="block mb-2 font-medium">Accept or Reject:</label>
-              <select id="status" [formField]="reviewApplicationForm.status"
-                class="w-full px-4 py-2 border border-gray-300 rounded-md dark:bg-gray-800">
-                <option value="" selected disabled>Review Application</option>
-                <option value="Accepted">Accept</option>
-                <option value="Rejected">Reject</option>
-              </select>
-              @if (reviewApplicationForm.status().touched() && reviewApplicationForm.status().invalid()) {
-              <p class="mt-1.5 text-xs text-red-500">
-                @for (error of reviewApplicationForm.status().errors(); track error) {
-                {{ error.message }}
-                }
-              </p>
-              }
-            </div>
-            @if (reviewApplicationForm.status().value() === 'Accepted') {
-            <div>
-              <label for="hostelBuilding" class="block mb-2 font-medium">Hostel Building:</label>
-              <select id="hostelBuilding" [formField]="reviewApplicationForm.preferredHostel"
-                class="w-full px-4 py-2 border border-gray-300 rounded-md dark:bg-primary-alt focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <option value="">Select Hostel Building</option>
-                @if (hostelData(); as hostels) {
-                @for(hostel of hostels; track $index){
-                <option value="{{hostel.hostelName}}">{{hostel.hostelName}}</option>
-                } }
-              </select>
-            </div>
-            }
-            <button type="submit" [disabled]="reviewApplicationForm().invalid() || loading()"
-              class="w-full h-12 mt-3 rounded-lg bg-accent px-5 text-base font-semibold text-white shadow-sm transition hover:bg-accent/90 focus:outline-none focus:ring-2 focus:ring-accent/30 disabled:opacity-50 disabled:cursor-not-allowed">
-              @if (loading()) {
-              <span class="flex items-center justify-center gap-2">
-                <svg class="size-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
-                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-                </svg>
-                Reviewing Application...
-              </span>
-              } @else {
-              Review Application
-              }
-            </button>
-          </div>
-        </form>
-      </div>
-      }
-      @else {
-      <p class="dark:text-white text-gray-500">No applications session active.</p>
-      }
     </div>
-  </div>
+    }
+    @else if (applicationResource.error(); as error) {
+    <div role="alert" class="surface p-6 text-red-700 dark:text-red-300">
+        @if (isNotFoundError(error)) {
+        <p>This application no longer exists.</p>
+        } @else {
+        <p>{{ errorMessage(error) }}</p>
+        <button type="button" (click)="applicationResource.reload()"
+            class="mt-2 min-h-11 font-semibold underline text-accent-strong dark:text-accent">Try again</button>
+        }
+    </div>
+    }
+    @else if (application(); as application) {
+    <article class="surface overflow-hidden" aria-labelledby="applicant">
+        <header class="border-b p-6" [class]="statusStyle(application).panel">
+            <p class="text-sm">Application {{ application.applicationNo }}, {{ application.applicationPeriod }}</p>
+            <h1 #heading id="applicant" tabindex="-1"
+                class="font-display text-2xl font-bold tracking-tight wrap-anywhere">
+                {{ studentName() || application.registrationNo }}
+            </h1>
+            <p class="mt-3 flex items-center gap-2 text-lg font-semibold">
+                <svg class="size-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <path [attr.d]="statusStyle(application).icon" />
+                </svg>
+                {{ application.status || 'Pending' }}
+            </p>
+            <dl class="mt-4 flex flex-wrap gap-x-10 gap-y-3">
+                <div class="min-w-0">
+                    <dt class="text-sm">Registration number</dt>
+                    <dd class="font-semibold wrap-anywhere">{{ application.registrationNo }}</dd>
+                </div>
+                @if (student()?.gender; as gender) {
+                <div>
+                    <dt class="text-sm">Gender</dt>
+                    <dd class="font-semibold">{{ gender }}</dd>
+                </div>
+                }
+                <div class="min-w-0">
+                    <dt class="text-sm">{{ statusKey(application) === 'accepted' ? 'Hostel' : 'Preferred hostel' }}</dt>
+                    <dd class="font-semibold wrap-anywhere">{{ application.preferredHostel || 'None' }}</dd>
+                </div>
+                @if (application.roomNo) {
+                <div>
+                    <dt class="text-sm">Room</dt>
+                    <dd class="font-semibold">{{ application.roomNo }}</dd>
+                </div>
+                }
+            </dl>
+        </header>
+
+        <div class="p-6">
+            <h2 class="font-display text-lg font-bold">Needs assessment</h2>
+            <dl class="mt-2 divide-y divide-ink/10 dark:divide-white/10">
+                <div class="py-3">
+                    <dt class="text-sm text-ink-soft dark:text-slate-300">Why they should be considered</dt>
+                    <dd class="max-w-prose wrap-anywhere">{{ application.reasonsForConsideration || 'No reason given' }}</dd>
+                </div>
+                @for (item of answers(application); track item.question) {
+                <div class="py-3">
+                    <dt class="text-sm text-ink-soft dark:text-slate-300">{{ item.question }}</dt>
+                    <dd class="font-semibold">{{ item.answer }}</dd>
+                    @if (item.answer === 'Yes' && item.detail) {
+                    <dd class="mt-1 wrap-anywhere">{{ item.detailLabel }}: {{ item.detail }}</dd>
+                    }
+                </div>
+                }
+            </dl>
+        </div>
+    </article>
+
+    <section class="surface p-6" aria-labelledby="decision">
+        <h2 id="decision" class="font-display text-lg font-bold">Decision</h2>
+        @if (statusKey(application) === 'accepted' || statusKey(application) === 'rejected') {
+        <p class="mt-1">This application is already {{ statusKey(application) }}. Saving a new decision replaces it.</p>
+        }
+
+        <form [formRoot]="decisionForm" class="mt-4 space-y-5">
+            <fieldset [disabled]="saving()">
+                <legend class="sr-only">Accept or reject</legend>
+                <div class="flex flex-wrap gap-3">
+                    @for (option of [['Accepted', 'Accept'], ['Rejected', 'Reject']]; track option[0]) {
+                    <label class="flex min-h-11 min-w-32 items-center gap-3 rounded-lg border border-ink/30 px-4 font-semibold has-checked:border-accent-strong has-checked:bg-secondary dark:border-white/30 dark:has-checked:border-accent dark:has-checked:bg-accent/20">
+                        <input type="radio" [formField]="decisionForm.status" [value]="option[0]" class="size-4 accent-accent-strong" />
+                        {{ option[1] }}
+                    </label>
+                    }
+                </div>
+            </fieldset>
+
+            @if (decision().status === 'Accepted') {
+            @if (studentResource.isLoading() || hostelResource.isLoading()) {
+            <p role="status">Loading hostels…</p>
+            } @else if (studentResource.error(); as error) {
+            <div role="alert" class="text-red-700 dark:text-red-300">
+                <p>{{ isNotFoundError(error) ? 'This applicant has no student record, so a hostel cannot be chosen.' : errorMessage(error) }}</p>
+                <button type="button" (click)="studentResource.reload()"
+                    class="min-h-11 font-semibold underline text-accent-strong dark:text-accent">Try again</button>
+            </div>
+            } @else if (hostelResource.error(); as error) {
+            <div role="alert" class="text-red-700 dark:text-red-300">
+                <p>{{ isNotFoundError(error) ? 'No hostels have been added yet.' : errorMessage(error) }}</p>
+                <button type="button" (click)="hostelResource.reload()"
+                    class="min-h-11 font-semibold underline text-accent-strong dark:text-accent">Try again</button>
+            </div>
+            } @else if (hostels().length) {
+            <fieldset [disabled]="saving()">
+                <legend class="font-semibold">Hostel</legend>
+                <div class="mt-2 grid gap-2">
+                    @for (hostel of hostels(); track hostel.hostelNo) {
+                    <label class="flex min-h-11 items-center gap-3 rounded-lg border border-ink/30 px-4 py-2 has-checked:border-accent-strong has-checked:bg-secondary dark:border-white/30 dark:has-checked:border-accent dark:has-checked:bg-accent/20">
+                        <input type="radio" [formField]="decisionForm.preferredHostel" [value]="hostel.hostelName" class="size-4 shrink-0 accent-accent-strong" />
+                        <span class="min-w-0 wrap-anywhere">
+                            {{ hostel.hostelName }}
+                            @if (hostel.hostelName === application.preferredHostel) {
+                            <span class="font-semibold">(student's choice)</span>
+                            }
+                        </span>
+                    </label>
+                    }
+                </div>
+            </fieldset>
+            } @else {
+            <p role="alert">There is no hostel available for this applicant's gender.</p>
+            }
+            }
+
+            @if (decisionForm.status().touched() && decisionForm.status().invalid()) {
+            <p role="alert" class="text-red-700 dark:text-red-300">Choose accept or reject</p>
+            }
+            @if (decisionForm.preferredHostel().touched() && decisionForm.preferredHostel().invalid()) {
+            <p role="alert" class="text-red-700 dark:text-red-300">Choose a hostel</p>
+            }
+
+            @if (saveError()) {
+            <p role="alert" class="text-red-700 dark:text-red-300">{{ saveError() }}</p>
+            }
+
+            @if (!confirming()) {
+            <button type="submit" class="btn-primary">Continue</button>
+            }
+        </form>
+
+        @if (confirming()) {
+        <div class="mt-5 rounded-lg border border-ink/20 bg-canvas p-4 dark:border-white/20 dark:bg-white/5">
+            <p class="wrap-anywhere">
+                {{ decision().status === 'Accepted' ? 'Accept' : 'Reject' }} the application from
+                <strong>{{ studentName() || application.registrationNo }}</strong>
+                ({{ application.registrationNo }})@if (decision().status === 'Accepted') {
+                for <strong>{{ decision().preferredHostel }}</strong>}?
+            </p>
+            @if (application.roomNo) {
+            <p class="mt-1">Room {{ application.roomNo }} stays on the record.</p>
+            }
+            <div class="mt-3 flex flex-wrap gap-3">
+                <button #confirm type="button" (click)="this.confirm()" [disabled]="saving()"
+                    class="btn-primary disabled:opacity-60">
+                    {{ saving() ? 'Saving…' : decision().status === 'Accepted' ? 'Accept application' : 'Reject application' }}
+                </button>
+                <button type="button" (click)="confirming.set(false)" [disabled]="saving()" class="btn-ghost min-h-11">Cancel</button>
+            </div>
+        </div>
+        }
+    </section>
+    }
+</div>

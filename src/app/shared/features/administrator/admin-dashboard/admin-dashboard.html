@@ -1,84 +1,248 @@
-<div class="flex-1 px-4 sm:px-9">
-    <h1 class="text-[35px] dark:text-white font-bold mb-2">Welcome To the Admin Dashboard!</h1>
-    <p class="dark:text-white">Gain complete control over the management of the system with an intuitive and streamlined admin
-        dashboard. Easily register hostels and add room details, ensuring all accommodations are accurately
-        cataloged.
-        Effortlessly manage user roles, update personal profile information.
+<div class="mx-auto w-full max-w-4xl space-y-6 text-ink dark:text-white">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+            <h1 class="font-display text-balance text-3xl font-bold tracking-tight">Hostels and rooms</h1>
+            @if (!loading() && !failure() && summaries().length) {
+            <p class="mt-1 text-ink-soft dark:text-slate-300">
+                <span class="font-semibold tabular-nums">{{ totals().rooms }}</span> of
+                <span class="tabular-nums">{{ totals().capacity }}</span> rooms registered,
+                <span class="tabular-nums">{{ totals().held }}</span> with a student.
+            </p>
+            }
+        </div>
+        @if (!loading() && !failure() && editing() !== 'new') {
+        <button type="button" (click)="editHostel()" class="btn-primary">Add hostel</button>
+        }
+    </div>
+
+    <p role="status" class="font-semibold" [class.sr-only]="!message()">{{ message() }}</p>
+    @if (error()) {
+    <p role="alert" class="font-semibold text-red-700 dark:text-red-300">{{ error() }}</p>
+    }
+
+    <ng-template #hostelFields>
+        <form [formRoot]="hostelForm" class="grid gap-4 sm:grid-cols-2">
+            <label class="text-sm font-semibold">Hostel code
+                <input type="text" [formField]="hostelForm.hostelNo" class="control" />
+                @if (editing() !== 'new') { <span class="font-normal">The code cannot be changed.</span> }
+                @if (hostelForm.hostelNo().touched()) {
+                @for (e of hostelForm.hostelNo().errors(); track e.kind) { <span role="alert" class="field-problem">{{ e.message }}</span> }
+                }
+            </label>
+            <label class="text-sm font-semibold">Hostel name
+                <input type="text" [formField]="hostelForm.hostelName" class="control" />
+                @if (hostelForm.hostelName().touched()) {
+                @for (e of hostelForm.hostelName().errors(); track e.kind) { <span role="alert" class="field-problem">{{ e.message }}</span> }
+                }
+            </label>
+            <label class="text-sm font-semibold">Number of rooms
+                <input type="number" inputmode="numeric" [formField]="hostelForm.capacity" class="control" />
+                @if (hostelForm.capacity().touched()) {
+                @for (e of hostelForm.capacity().errors(); track e.kind) { <span role="alert" class="field-problem">{{ e.message }}</span> }
+                }
+            </label>
+            <label class="text-sm font-semibold">For
+                <select [formField]="hostelForm.type" class="control">
+                    <option value="" disabled>Choose male or female</option>
+                    <option value="Male Hostel">Male students</option>
+                    <option value="Female Hostel">Female students</option>
+                </select>
+                @if (hostelForm.type().touched()) {
+                @for (e of hostelForm.type().errors(); track e.kind) { <span role="alert" class="field-problem">{{ e.message }}</span> }
+                }
+            </label>
+            @if (locked()) {
+            <p class="text-sm sm:col-span-2">The name and gender are fixed because applications or students depend on them.</p>
+            }
+            <div class="flex flex-wrap gap-3 sm:col-span-2">
+                <button type="submit" [disabled]="saving()" class="btn-primary disabled:opacity-60">
+                    {{ saving() ? 'Saving…' : editing() === 'new' ? 'Add hostel' : 'Save changes' }}
+                </button>
+                <button type="button" (click)="editing.set(null)" class="btn-ghost min-h-11">Cancel</button>
+            </div>
+        </form>
+    </ng-template>
+
+    @if (loading()) {
+    <div role="status" class="surface p-6">
+        <span class="sr-only">Loading hostels…</span>
+        <div class="space-y-4 animate-pulse motion-reduce:animate-none" aria-hidden="true">
+            @for (row of [1, 2, 3]; track row) {
+            <div class="h-10 rounded bg-ink/10 dark:bg-white/10"></div>
+            }
+        </div>
+    </div>
+    }
+    @else if (failure(); as failed) {
+    <div role="alert" class="surface p-6 text-red-700 dark:text-red-300">
+        <p>{{ errorMessage(failed) }}</p>
+        <button type="button" (click)="reload()" class="btn-link">Try again</button>
+    </div>
+    }
+    @else {
+    @if (usageUnknown()) {
+    <div role="alert">
+        <p>We could not load applications, so editing and deleting are limited.</p>
+        <button type="button" (click)="applicationResource.reload()" class="btn-link">Try again</button>
+    </div>
+    }
+
+    @if (editing() === 'new') {
+    <section class="surface p-6" aria-labelledby="new-hostel">
+        <h2 id="new-hostel" class="font-display text-lg font-bold mb-4">New hostel</h2>
+        <ng-container *ngTemplateOutlet="hostelFields" />
+    </section>
+    }
+
+    @if (summaries().length > 1 || totals().rooms > 12) {
+    <label class="block text-sm font-semibold sm:max-w-sm">Find a hostel or room
+        <input type="search" [value]="query()" (input)="query.set($any($event.target).value)" class="control" />
+    </label>
+    }
+    <p class="sr-only" role="status">{{ query() ? visible().length + ' hostels match' : '' }}</p>
+
+    @for (summary of visible(); track summary.hostel.hostelNo) {
+    <section class="surface p-4 sm:p-6" [attr.aria-labelledby]="'hostel-' + $index">
+        <h2 [id]="'hostel-' + $index" class="font-display text-xl font-bold wrap-anywhere">{{ summary.hostel.hostelName }}</h2>
+        <p class="text-sm text-ink-soft dark:text-slate-300">
+            {{ summary.hostel.hostelNo }}, {{ summary.hostel.type }}
+        </p>
+        <p class="mt-2">
+            <span class="font-semibold tabular-nums">{{ summary.rooms.length }}</span> of {{ summary.capacity }} rooms registered,
+            {{ summary.held }} with a student.
+        </p>
+        @if (summary.rooms.length < summary.capacity) {
+        <p class="font-semibold text-amber-800 dark:text-amber-200">{{ summary.capacity - summary.rooms.length }} rooms still to add.</p>
+        } @else if (summary.rooms.length > summary.capacity) {
+        <p class="font-semibold text-red-700 dark:text-red-300">{{ summary.rooms.length - summary.capacity }} more rooms than the hostel has.</p>
+        }
+
+        <div class="mt-3 flex flex-wrap gap-x-5">
+            <button type="button" (click)="toggle(summary.hostel.hostelNo)"
+                [attr.aria-expanded]="open() === summary.hostel.hostelNo || summary.matched" class="btn-link">
+                {{ open() === summary.hostel.hostelNo ? 'Hide rooms' : 'Rooms' }}<span class="sr-only"> of {{ summary.hostel.hostelName }}</span>
+            </button>
+            <button type="button" (click)="editHostel(summary)" class="btn-link">
+                Edit<span class="sr-only"> {{ summary.hostel.hostelName }}</span>
+            </button>
+            <button type="button" (click)="ask('hostel:' + summary.hostel.hostelNo)" class="btn-link">
+                Delete<span class="sr-only"> {{ summary.hostel.hostelName }}</span>
+            </button>
+        </div>
+
+        @if (deleting() === 'hostel:' + summary.hostel.hostelNo) {
+        <div class="inset-panel">
+            @if (hostelBlocker(summary); as blocker) {
+            <p role="alert">{{ summary.hostel.hostelName }} cannot be deleted. {{ blocker }}</p>
+            <button type="button" (click)="deleting.set('')" class="btn-link">Close</button>
+            } @else {
+            <p>Delete {{ summary.hostel.hostelName }}? This cannot be undone.</p>
+            <div class="mt-3 flex flex-wrap gap-3">
+                <button type="button" (click)="deleteHostel(summary)" [disabled]="saving()" class="btn-primary">Delete hostel</button>
+                <button type="button" (click)="deleting.set('')" class="btn-ghost min-h-11">Cancel</button>
+            </div>
+            }
+        </div>
+        }
+
+        @if (editing() === summary.hostel.hostelNo) {
+        <div class="inset-panel"><ng-container *ngTemplateOutlet="hostelFields" /></div>
+        }
+
+        @if (open() === summary.hostel.hostelNo || summary.matched) {
+        <div class="mt-4 border-t border-ink/10 pt-4 dark:border-white/10">
+            @if (open() === summary.hostel.hostelNo) {
+            @if (summary.rooms.length < summary.capacity) {
+            <form [formRoot]="roomForm" class="flex flex-wrap items-end gap-3">
+                <label class="grow text-sm font-semibold sm:max-w-xs">New room number
+                    <input type="text" [formField]="roomForm.roomNo" class="control" />
+                </label>
+                <button type="submit" [disabled]="saving()" class="btn-primary">Add room</button>
+                @if (roomForm.roomNo().touched()) {
+                @for (e of roomForm.roomNo().errors(); track e.kind) { <span role="alert" class="field-problem basis-full">{{ e.message }}</span> }
+                }
+            </form>
+            } @else {
+            <p class="text-sm">Every room is registered. To add another, first raise the number of rooms.</p>
+            }
+            }
+
+            @if (summary.matches.length) {
+            <ul class="mt-4 divide-y divide-ink/10 dark:divide-white/10">
+                @for (room of showAll() ? summary.matches : summary.matches.slice(0, roomsShown); track room.roomNo) {
+                <li class="py-1">
+                    <div class="flex flex-wrap items-center gap-x-5">
+                        <span class="mr-auto min-w-0 font-semibold tabular-nums wrap-anywhere">{{ room.roomNo }}</span>
+                        @if (isHeld(room)) { <span class="text-sm">Has a student</span> }
+                        <button type="button" (click)="moving.set(room.roomNo); deleting.set('')" class="btn-link">
+                            Move<span class="sr-only"> room {{ room.roomNo }}</span>
+                        </button>
+                        <button type="button" (click)="ask('room:' + room.roomNo)" class="btn-link">
+                            Delete<span class="sr-only"> room {{ room.roomNo }}</span>
+                        </button>
+                    </div>
+                    @if (moving() === room.roomNo) {
+                    <div class="inset-panel">
+                        @if (roomBlocker(room); as blocker) {
+                        <p role="alert">{{ blocker }}</p>
+                        } @else if (destinations(room).length) {
+                        <label class="text-sm font-semibold">Move room {{ room.roomNo }} to
+                            <select #target class="control">
+                                <option value="">Choose a hostel</option>
+                                @for (s of destinations(room); track s.hostel.hostelNo) {
+                                <option [value]="s.hostel.hostelNo">{{ s.hostel.hostelName }}</option>
+                                }
+                            </select>
+                        </label>
+                        <button type="button" (click)="moveRoom(room, target.value)" [disabled]="saving()" class="btn-primary mt-3">Move room</button>
+                        } @else {
+                        <p>No other hostel has space for another room.</p>
+                        }
+                        <button type="button" (click)="moving.set('')" class="btn-link ml-3">Cancel</button>
+                    </div>
+                    }
+                    @if (deleting() === 'room:' + room.roomNo) {
+                    <div class="inset-panel">
+                        @if (roomBlocker(room); as blocker) {
+                        <p role="alert">Room {{ room.roomNo }} cannot be deleted. {{ blocker }}</p>
+                        <button type="button" (click)="deleting.set('')" class="btn-link">Close</button>
+                        } @else {
+                        <p>Delete room {{ room.roomNo }}? This cannot be undone.</p>
+                        <div class="mt-3 flex flex-wrap gap-3">
+                            <button type="button" (click)="deleteRoom(room)" [disabled]="saving()" class="btn-primary">Delete room</button>
+                            <button type="button" (click)="deleting.set('')" class="btn-ghost min-h-11">Cancel</button>
+                        </div>
+                        }
+                    </div>
+                    }
+                </li>
+                }
+            </ul>
+            @if (!showAll() && summary.matches.length > roomsShown) {
+            <button type="button" (click)="showAll.set(true)" class="btn-link">Show all {{ summary.matches.length }} rooms</button>
+            }
+            } @else {
+            <p class="mt-3 text-sm">No rooms registered yet.</p>
+            }
+        </div>
+        }
+    </section>
+    }
+    @empty {
+    @if (query()) {
+    <p class="surface p-6">Nothing matches "{{ query() }}".</p>
+    } @else if (editing() !== 'new') {
+    <section class="surface p-6">
+        <h2 class="font-display text-xl font-bold">No hostels yet</h2>
+        <p class="mt-1">Add a hostel, then its rooms. Students can only apply once a hostel exists.</p>
+    </section>
+    }
+    }
+
+    @if (orphans().length) {
+    <p>{{ orphans().length }} rooms belong to no known hostel:
+        @for (room of orphans(); track room.roomNo) { {{ room.roomNo }}{{ $last ? '.' : ',' }} }
     </p>
-    <app-card [cardStyles]="'bg-primary dark:bg-primary-alt shadow-xl rounded-lg p-6 block mt-6 w-full'">
-        @if (hostelResource.isLoading()) {
-        <div class="flex items-center space-x-2 text-accent">
-            <span class="animate-pulse">
-                <svg class="size-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
-                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-                </svg>Loading hostels ... Please Wait</span>
-        </div>
-        }
-        @else if (hostelResource.error()) {
-        <div class="text-red-500 dark:text-error py-2">
-            <p class="flex items-center gap-1">
-                <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
-                    <path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 8v5" />
-                    <circle cx="12" cy="16.5" r="1" fill="currentColor" />
-                </svg>
-                Failed to load hostel details. Please try again.
-            </p>
-
-            <button (click)="hostelResource.reload()" class="mt-2 text-sm underline text-accent font-medium">
-                Retry Connection
-            </button>
-        </div>
-        } @else if (hostelData(); as hostels) {
-        <div class="space-y-6 dark:text-white">
-            <div>
-                <h5 class="mr-3 font-semibold dark:text-white">List of Hostels</h5>
-                <p class="text-gray-500">View details of the available hostels</p>
-            </div>
-            <app-table [data]="hostels" [columns]="hostelColumns"></app-table>
-        </div>
-        }
-        @else {
-        <p class="dark:text-white text-gray-500">No hostel session active.</p>
-        }
-    </app-card>
-    <app-card [cardStyles]="'bg-primary dark:bg-primary-alt shadow-xl rounded-lg p-6 block mt-6 w-full'">
-        @if (roomResource.isLoading()) {
-        <div class="flex items-center space-x-2 text-accent">
-            <span class="animate-pulse">
-                <svg class="size-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
-                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-                </svg>Loading rooms ... Please Wait</span>
-        </div>
-        }
-        @else if (roomResource.error()) {
-        <div class="text-red-500 dark:text-error py-2">
-            <p class="flex items-center gap-1">
-                <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
-                    <path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 8v5" />
-                    <circle cx="12" cy="16.5" r="1" fill="currentColor" />
-                </svg>
-                Failed to load rooms details. Please try again.
-            </p>
-
-            <button (click)="roomResource.reload()" class="mt-2 text-sm underline text-accent font-medium">
-                Retry Connection
-            </button>
-        </div>
-        } @else if (roomData(); as rooms) {
-        <div class="space-y-6 dark:text-white">
-            <div>
-                <h5 class="mr-3 font-semibold dark:text-white">List of Rooms</h5>
-                <p class="text-gray-500">View details of the available rooms</p>
-            </div>
-            <app-table [data]="rooms" [columns]="roomColumns"></app-table>
-        </div>
-        }
-        @else {
-        <p class="dark:text-white text-gray-500">No room session active.</p>
-        }
-    </app-card>
+    }
+    }
 </div>

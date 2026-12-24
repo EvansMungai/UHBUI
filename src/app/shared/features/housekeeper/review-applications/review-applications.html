@@ -1,64 +1,123 @@
-<div class="flex-1 px-4 sm:px-9">
-    <h1 class="text-[35px] dark:text-white font-bold mb-3">Welcome!</h1>
-    <p class="my-3 dark:text-white">Access a comprehensive and organized overview of all accommodation applications. This
-        page allows you to effortlessly review and manage each application, helping you make informed decisions with
-        ease
-    </p>
-    <app-card [cardStyles]="'bg-primary dark:bg-primary-alt shadow-xl rounded-lg p-6 block mt-6 w-full'">
-        @if (applicationResource.isLoading()) {
-        <div class="flex items-center space-x-2 text-accent">
-            <span class="animate-pulse">
-                <svg class="size-5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" />
-                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-                </svg>
-                Loading applications ... Please Wait
-            </span>
-        </div>
+<div class="mx-auto w-full max-w-5xl space-y-6 text-ink dark:text-white">
+    <div>
+        <h1 class="font-display text-balance text-3xl font-bold tracking-tight">Applications to review</h1>
+        @if (!applicationResource.isLoading() && !failure()) {
+        <p class="mt-1 text-ink-soft dark:text-slate-300">
+            @if (counts().pending) {
+            <span class="font-semibold tabular-nums">{{ counts().pending }}</span> waiting for a decision.
+            } @else {
+            Nothing is waiting for a decision.
+            }
+        </p>
         }
-        @else if (applicationResource.error(); as error) {
-        @if (isNotFoundError(error)) {
-        <div class="py-2">
-            <h5 class="mr-3 font-semibold dark:text-white">List of Applications</h5>
-            <p class="flex items-center text-red-500 dark:text-error gap-1 py-2">
-                <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
-                    <path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 8v5" />
-                    <circle cx="12" cy="16.5" r="1" fill="currentColor" />
-                </svg>
-                No applications found.
-            </p>
-        </div>
-        }
-        @else {
-        <div class="text-red-500 dark:text-error py-2">
-            <p class="flex items-center gap-1">
-                <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
-                    <path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 8v5" />
-                    <circle cx="12" cy="16.5" r="1" fill="currentColor" />
-                </svg>
-                Failed to load application details. Please try again.
-            </p>
+    </div>
 
-            <button (click)="applicationResource.reload()" class="mt-2 text-sm underline text-accent font-medium">
-                Retry Connection
-            </button>
+    @if (applicationResource.isLoading()) {
+    <div role="status" class="surface p-6">
+        <span class="sr-only">Loading applications…</span>
+        <div class="space-y-4 animate-pulse motion-reduce:animate-none" aria-hidden="true">
+            @for (row of [1, 2, 3, 4]; track row) {
+            <div class="h-8 rounded bg-ink/10 dark:bg-white/10"></div>
+            }
         </div>
-        }
-        }
-        @else if (applicationData(); as applications) {
-        <div class="space-y-6 dark:text-white">
-            <div>
-                <h5 class="mr-3 font-semibold dark:text-white">List of Applications</h5>
-                <p class="text-gray-500">View details of the available applications</p>
+    </div>
+    }
+    @else if (failure(); as error) {
+    <div role="alert" class="surface p-6 text-red-700 dark:text-red-300">
+        <p>{{ errorMessage(error) }}</p>
+        <button type="button" (click)="applicationResource.reload()"
+            class="mt-2 min-h-11 font-semibold underline text-accent-strong dark:text-accent">Try again</button>
+    </div>
+    }
+    @else {
+    <section class="surface overflow-hidden" aria-label="Applications">
+        <div class="space-y-4 border-b border-ink/10 p-4 sm:p-6 dark:border-white/10">
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Status">
+                @for (item of tabs; track item.id) {
+                <button type="button" (click)="show({ tab: item.id === 'pending' ? null : item.id })"
+                    [attr.aria-pressed]="activeTab() === item.id"
+                    class="min-h-11 rounded-full border px-4 font-semibold"
+                    [class]="activeTab() === item.id
+                        ? 'border-accent-strong bg-accent-strong text-white dark:border-accent dark:bg-accent dark:text-ink'
+                        : 'border-ink/20 hover:bg-canvas dark:border-white/20 dark:hover:bg-white/10'">
+                    {{ item.label }} <span class="tabular-nums">{{ counts()[item.id] }}</span>
+                </button>
+                }
             </div>
+            <div class="grid gap-3 sm:grid-cols-3">
+                <label class="text-sm font-semibold">Registration number
+                    <input type="search" [value]="q() ?? ''" (input)="show({ q: $any($event.target).value || null })"
+                        class="mt-1 block min-h-11 w-full rounded-lg border border-ink/30 bg-white px-3 text-[1rem] font-normal dark:border-white/30 dark:bg-primary-alt" />
+                </label>
+                <label class="text-sm font-semibold">Preferred hostel
+                    <select (change)="show({ hostel: $any($event.target).value || null })"
+                        class="mt-1 block min-h-11 w-full rounded-lg border border-ink/30 bg-white px-3 text-[1rem] font-normal dark:border-white/30 dark:bg-primary-alt">
+                        <option value="">All hostels</option>
+                        @for (name of hostels(); track name) {
+                        <option [value]="name" [selected]="name === hostel()">{{ name }}</option>
+                        }
+                    </select>
+                </label>
+                <label class="text-sm font-semibold">Application period
+                    <select (change)="show({ period: $any($event.target).value || null })"
+                        class="mt-1 block min-h-11 w-full rounded-lg border border-ink/30 bg-white px-3 text-[1rem] font-normal dark:border-white/30 dark:bg-primary-alt">
+                        <option value="">All periods</option>
+                        @for (name of periods(); track name) {
+                        <option [value]="name" [selected]="name === period()">{{ name }}</option>
+                        }
+                    </select>
+                </label>
+            </div>
+        </div>
 
-            <app-table [data]="applications" [columns]="tableColumns" [showActionColumn]="true" [actionColumnRoute]="'/uhb/housekeeper/view-application'" [actionColumnId]="'applicationNo'"></app-table>
+        <p class="sr-only" role="status">{{ results().length }} applications listed</p>
+
+        @if (rows().length) {
+        <div class="hidden grid-cols-[1.4fr_1.2fr_1.4fr_7rem] gap-4 bg-canvas px-6 py-2 text-sm font-semibold md:grid dark:bg-white/5"
+            aria-hidden="true">
+            <span>Registration number</span><span>Period</span><span>Preferred hostel</span><span>Status</span>
+        </div>
+        <ul class="divide-y divide-ink/10 dark:divide-white/10">
+            @for (row of rows(); track row.applicationNo) {
+            <li>
+                <a [routerLink]="['view-application', row.applicationNo]" [queryParams]="queryParams()"
+                    class="grid gap-x-4 gap-y-1 px-4 py-4 hover:bg-canvas focus-visible:-outline-offset-2 sm:px-6 md:grid-cols-[1.4fr_1.2fr_1.4fr_7rem] md:items-center dark:hover:bg-white/5">
+                    <span class="min-w-0 font-semibold wrap-anywhere">
+                        <span class="sr-only">{{ activeTab() === 'pending' ? 'Review' : 'View' }} application from </span>
+                        {{ row.registrationNo }}
+                    </span>
+                    <span class="min-w-0 wrap-anywhere"><span class="sr-only">, period </span>{{ row.applicationPeriod }}</span>
+                    <span class="min-w-0 wrap-anywhere"><span class="sr-only">, preferred hostel </span>{{ row.preferredHostel }}</span>
+                    <span class="justify-self-start rounded-full border px-3 py-0.5 text-sm font-semibold"
+                        [class]="statusStyle(row).panel">{{ row.status || 'Pending' }}</span>
+                </a>
+            </li>
+            }
+        </ul>
+        } @else {
+        <div class="p-6">
+            @if (filtering()) {
+            <p>No applications match these filters.</p>
+            <button type="button" (click)="show({ q: null, hostel: null, period: null })"
+                class="mt-2 min-h-11 font-semibold underline text-accent-strong dark:text-accent">Clear filters</button>
+            } @else {
+            <p>{{ activeTab() === 'pending' ? 'You are all caught up.' : 'No ' + activeTab() + ' applications yet.' }}</p>
+            }
         </div>
         }
-        @else {
-        <p class="dark:text-white text-gray-500">No applications session active.</p>
+
+        @if (totalPages() > 1) {
+        <nav aria-label="Pages"
+            class="flex flex-wrap items-center justify-between gap-3 border-t border-ink/10 p-4 sm:px-6 dark:border-white/10">
+            <span class="text-sm tabular-nums">{{ firstRow() }}–{{ firstRow() + rows().length - 1 }} of {{ results().length }}</span>
+            <span class="flex gap-2">
+                <button type="button" [disabled]="currentPage() === 1" (click)="show({ page: currentPage() - 1 })"
+                    class="btn-ghost min-h-11 disabled:opacity-50">Previous</button>
+                <button type="button" [disabled]="currentPage() === totalPages()" (click)="show({ page: currentPage() + 1 })"
+                    class="btn-ghost min-h-11 disabled:opacity-50">Next</button>
+            </span>
+        </nav>
         }
-    </app-card>
+    </section>
+    }
 </div>

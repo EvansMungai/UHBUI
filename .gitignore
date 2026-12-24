@@ -44,3 +44,7 @@ Thumbs.db
 # Environment variables
 src/environments/environment.development.ts
 src/environments/environment.testing.ts
+
+# AI context
+.claude/
+PRODUCT.md

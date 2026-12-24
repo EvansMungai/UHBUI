@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { form, required, FormField, schema, minLength, submit, FormRoot, pattern } from '@angular/forms/signals';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { AuthService } from '../../../core/services/auth';
 import { ToastService } from '../../../core/services/toast';
@@ -9,7 +9,7 @@ import { extractErrorMessage } from '../../../core/utils/ErrorHandling';
 type AuthTab = 'signin' | 'signup';
 
 @Component({
-  imports: [RouterLink, FormField, FormRoot],
+  imports: [FormField, FormRoot],
   selector: 'app-auth',
   styleUrl: './auth.css',
   templateUrl: './auth.html',
@@ -24,7 +24,15 @@ export class Auth {
   loading = signal<boolean>(false);
 
   signUpModel = signal({ userName: '', password: '' });
-  signUpForm = form(this.signUpModel, {
+  signUpForm = form(this.signUpModel, schema(path => {
+    required(path.userName, { message: 'Username is required' });
+    required(path.password, { message: 'Password is required' });
+    minLength(path.password, 6, { message: 'Use at least 6 characters' });
+    pattern(path.password, /[A-Z]/, { message: 'Add an uppercase letter' });
+    pattern(path.password, /[a-z]/, { message: 'Add a lowercase letter' });
+    pattern(path.password, /[0-9]/, { message: 'Add a digit' });
+    pattern(path.password, /[^a-zA-Z0-9]/, { message: 'Add a special character' });
+  }), {
     submission: {
       action: async (field) => {
         this.loading.set(true);
@@ -32,6 +40,7 @@ export class Auth {
           const credentials = field().value();
           const response = await firstValueFrom(this.authService.register(credentials));
           this.authService.setToken(response.token);
+          if (response.user) this.authService.setUser(response.user);
           this.router.navigate(['uhb/student/register'])
         } catch (err) {
           const error = extractErrorMessage(err);

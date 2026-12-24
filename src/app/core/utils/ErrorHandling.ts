@@ -6,7 +6,10 @@ export interface ErrorInterface {
 }
 export function extractErrorMessage(err: any): ErrorInterface | any {
     if (err instanceof HttpErrorResponse) {
-        return { message: err.error.message, detail: err.error.detail }
+        if (err.status === 0) {
+            return { message: 'Cannot reach the server', detail: 'Check your internet connection and try again.' }
+        }
+        return { message: err.error?.message, detail: err.error?.detail }
     } else {
         return err
     }

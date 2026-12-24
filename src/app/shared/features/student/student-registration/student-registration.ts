@@ -6,6 +6,7 @@ import { ToastService } from '../../../../core/services/toast';
 import { extractErrorMessage } from '../../../../core/utils/ErrorHandling';
 import { firstValueFrom } from 'rxjs';
 import { Router } from '@angular/router';
+import { AuthService } from '../../../../core/services/auth';
 
 @Component({
   imports: [FormRoot, FormField],
@@ -17,6 +18,7 @@ export class StudentRegistration {
   private studentService = inject(Student);
   private toastService = inject(ToastService);
   private router = inject(Router);
+  private authService = inject(AuthService);
 
   loading = signal<boolean>(false);
   registrationModel = signal<StudentData>({ regNo: '', surname: '', firstName: '', secondName: '', gender: '' });
@@ -33,6 +35,9 @@ export class StudentRegistration {
         try {
           const data = field().value();
           await firstValueFrom(this.studentService.createStudentDetails(data));
+          const user = this.authService.getUser();
+          // A brand-new account has no registration number until these details are saved.
+          if (user && !user.regNo) this.authService.setUser({ ...user, regNo: data.regNo });
           this.router.navigate(['uhb/student'])
           this.toastService.add({
             severity: 'success',

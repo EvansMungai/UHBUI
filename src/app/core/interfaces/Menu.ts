@@ -21,8 +21,7 @@ export const MENU_CONFIGS: Record<string, MenuConfig> = {
                 items: [
                     { label: 'Dashboard', link: '/uhb/student' },
                     { label: 'Book a Room', link: '/uhb/student/booking' },
-                    { label: 'Application Details', link: '/uhb/student/application-details' },
-                    { label: 'Accommodation Details', link: '/uhb/student/accommodation-details' }
+                    { label: 'My Applications', link: '/uhb/student/application-details' }
                 ]
             }
         ],
@@ -30,7 +29,7 @@ export const MENU_CONFIGS: Record<string, MenuConfig> = {
             {
                 title: '',
                 items: [
-                    { label: 'My Account', link: '/uhb/student/my-account' },
+                    { label: 'My account', link: '/uhb/student/my-account' },
                 ]
             }
         ]
@@ -49,7 +48,7 @@ export const MENU_CONFIGS: Record<string, MenuConfig> = {
             {
                 title: '',
                 items: [
-                    { label: 'My Account', link: '/uhb/housekeeper/my-account' }
+                    { label: 'My account', link: '/uhb/housekeeper/my-account' }
                 ]
             }
         ]
@@ -68,7 +67,7 @@ export const MENU_CONFIGS: Record<string, MenuConfig> = {
             {
                 title: '',
                 items: [
-                    { label: 'My Account', link: '/uhb/matron/my-account' },
+                    { label: 'My account', link: '/uhb/matron/my-account' },
                 ]
             }
         ]
@@ -78,9 +77,8 @@ export const MENU_CONFIGS: Record<string, MenuConfig> = {
             {
                 title: '',
                 items: [
-                    { label: 'Dashboard', link: '/uhb/admin' },
-                    { label: 'Resources Management', link: '/uhb/admin/resources' },
-                    { label: 'User Management', link: '/uhb/admin/change-user-role' },
+                    { label: 'Hostels and rooms', link: '/uhb/admin' },
+                    { label: 'Users and roles', link: '/uhb/admin/change-user-role' },
                 ]
             }
         ],
@@ -88,7 +86,7 @@ export const MENU_CONFIGS: Record<string, MenuConfig> = {
             {
                 title: '',
                 items: [
-                    { label: 'My Account', link: '/uhb/admin/my-account' },
+                    { label: 'My account', link: '/uhb/admin/my-account' },
                 ]
             }
         ]

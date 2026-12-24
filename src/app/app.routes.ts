@@ -14,12 +14,13 @@ export const routes: Routes = [
         path: 'uhb', children: [
             {
                 path: 'student', component: WebPart, data: { menu: 'student', breadcrumb: 'Dashboard', roles: ['Student'] }, canActivateChild: [roleGuard], children: [
-                    { path: '', loadComponent: () => import('./shared/features/student/student-dashboard/student-dashboard').then(m => m.StudentDashboard) },
+                    { path: '', title: 'Dashboard · UHB', loadComponent: () => import('./shared/features/student/student-dashboard/student-dashboard').then(m => m.StudentDashboard) },
                     { path: 'register', data: { breadcrumb: 'Register' }, loadComponent: () => import('./shared/features/student/student-registration/student-registration').then(m => m.StudentRegistration) },
-                    { path: 'booking', data: { breadcrumb: 'Booking' }, loadComponent: () => import('./shared/features/student/booking/booking').then(m => m.Booking) },
-                    { path: 'application-details', data: { breadcrumb: 'Application-Details' }, loadComponent: () => import('./shared/features/student/application-details/application-details').then(m => m.ApplicationDetails) },
-                    { path: 'accommodation-details', data: { breadcrumb: 'Accommodation-Details' }, loadComponent: () => import('./shared/features/student/accommodation-details/accommodation-details').then(m => m.AccommodationDetails) },
-                    { path: 'my-account', data: { breadcrumb: 'Account-Details' }, loadComponent: () => import('./shared/pages/user-details/user-details').then(m => m.UserDetails) }
+                    { path: 'booking', title: 'Book a room · UHB', data: { breadcrumb: 'Booking' }, loadComponent: () => import('./shared/features/student/booking/booking').then(m => m.Booking) },
+                    { path: 'application-details', title: 'My applications · UHB', data: { breadcrumb: 'My applications' }, loadComponent: () => import('./shared/features/student/application-details/application-details').then(m => m.ApplicationDetails) },
+                    // Folded into the dashboard and My applications; old links land on the dashboard.
+                    { path: 'accommodation-details', redirectTo: '', pathMatch: 'full' },
+                    { path: 'my-account', title: 'My account · UHB', data: { breadcrumb: 'My account' }, loadComponent: () => import('./shared/pages/user-details/user-details').then(m => m.UserDetails) }
                 ]
             },
             {
@@ -27,7 +28,7 @@ export const routes: Routes = [
                     { path: '', loadComponent: () => import('./shared/features/housekeeper/review-applications/review-applications').then(m => m.ReviewApplications) },
                     { path: 'view-application/:id', data: { breadcrumb: 'View-Application' }, loadComponent: () => import('./shared/features/housekeeper/view-application/view-application').then(m => m.ViewApplication) },
                     { path: 'successful-applications', data: { breadcrumb: 'Successful-Applications' }, loadComponent: () => import('./shared/features/housekeeper/successful-applications/successful-applications').then(m => m.SuccessfulApplications) },
-                    { path: 'my-account', data: { breadcrumb: 'Account-Details' }, loadComponent: () => import('./shared/pages/user-details/user-details').then(m => m.UserDetails) }
+                    { path: 'my-account', title: 'My account · UHB', data: { breadcrumb: 'My account' }, loadComponent: () => import('./shared/pages/user-details/user-details').then(m => m.UserDetails) }
                 ]
             },
             {
@@ -35,15 +36,16 @@ export const routes: Routes = [
                     { path: '', loadComponent: () => import('./shared/features/matron/review-allocations/review-allocations').then(m => m.ReviewAllocations) },
                     { path: 'view-allocation/:id', data: { breadcrumb: 'View-Allocation' }, loadComponent: () => import('./shared/features/matron/view-allocation/view-allocation').then(m => m.ViewAllocation) },
                     { path: 'allocated-rooms', data: { breadcrumb: 'Allocated-Rooms' }, loadComponent: () => import('./shared/features/matron/rooms-allocated/rooms-allocated').then(m => m.default) },
-                    { path: 'my-account', data: { breadcrumb: 'Account-Details' }, loadComponent: () => import('./shared/pages/user-details/user-details').then(m => m.UserDetails) }
+                    { path: 'my-account', title: 'My account · UHB', data: { breadcrumb: 'My account' }, loadComponent: () => import('./shared/pages/user-details/user-details').then(m => m.UserDetails) }
                 ]
             },
             {
                 path: 'admin', component: WebPart, data: { menu: 'admin', breadcrumb: 'Dashboard', roles: ['Admin'] }, canActivateChild: [roleGuard], children: [
-                    { path: '', loadComponent: () => import('./shared/features/administrator/admin-dashboard/admin-dashboard').then(m => m.AdminDashboard) },
-                    { path: 'resources', data: { breadcrumb: 'Resources' }, loadComponent: () => import('./shared/features/administrator/admin-register/admin-register').then(m => m.AdminRegister) },
-                    { path: 'change-user-role', data: { breadcrumb: 'Change-User-Role' }, loadComponent: () => import('./shared/features/administrator/change-user-role/change-user-role').then(m => m.ChangeUserRole) },
-                    { path: 'my-account', data: { breadcrumb: 'Account-Details' }, loadComponent: () => import('./shared/pages/user-details/user-details').then(m => m.UserDetails) }
+                    { path: '', title: 'Hostels and rooms · UHB', loadComponent: () => import('./shared/features/administrator/admin-dashboard/admin-dashboard').then(m => m.AdminDashboard) },
+                    // Registration now happens on the hostels page; old links land there.
+                    { path: 'resources', redirectTo: '', pathMatch: 'full' },
+                    { path: 'change-user-role', title: 'Users and roles · UHB', data: { breadcrumb: 'Users and roles' }, loadComponent: () => import('./shared/features/administrator/change-user-role/change-user-role').then(m => m.ChangeUserRole) },
+                    { path: 'my-account', title: 'My account · UHB', data: { breadcrumb: 'My account' }, loadComponent: () => import('./shared/pages/user-details/user-details').then(m => m.UserDetails) }
                 ]
             }
         ]
