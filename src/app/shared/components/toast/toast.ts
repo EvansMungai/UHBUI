@@ -27,7 +27,7 @@ export class Toast implements OnInit, OnDestroy {
   private activeTimers = new Map<any, any>();
 
   styles(message: ToastMessageOptions): string {
-    const defaultStyles = `fixed flex flex-col border border-gray-200 z-50 p-4 mb-3 rounded-lg shadow-xl min-w-[300px]`;
+    const defaultStyles = `fixed flex flex-col border z-50 p-4 mb-3 rounded-lg shadow-xl min-w-[300px]`;
     return `${defaultStyles} ${this.toastStyles()} ${this.toastPosition(message)} ${this.toastSeverity(message)}`.trim();
   }
 
@@ -43,10 +43,10 @@ export class Toast implements OnInit, OnDestroy {
 
   toastSeverity(message: ToastMessageOptions): string {
     const severityMap: Record<string, string> = {
-      success: 'border border-success bg-green-100 dark:text-white dark:border-green-400 dark:bg-green-800',
-      error: 'border border-error bg-red-300 dark:border-red-400 dark:bg-error',
-      warn: 'border border-amber-500 bg-amber-400 dark:border-yellow-600',
-      info: 'border border-blue-500 bg-blue-50 dark:border-blue-400 dark:bg-accent'
+      success: 'tone-accepted',
+      error: 'tone-rejected',
+      warn: 'tone-pending',
+      info: 'tone-info'
     };
 
     return severityMap[message.severity ?? 'info'];

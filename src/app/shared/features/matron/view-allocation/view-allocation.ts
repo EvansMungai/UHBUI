@@ -13,11 +13,12 @@ import { isNotFoundError, loadErrorMessage, REQUEST_TIMEOUT_MS, statusKey } from
 import { allocationQueue, roomHolders } from '../../../../core/utils/allocations';
 import { hostelsForGender } from '../../../../core/utils/hostels';
 import { needsAssessment } from '../../../../core/utils/needs-assessment';
+import { StatusBadge } from '../../../components/status-badge/status-badge';
 
 const get = (path: string) => ({ url: `${environment.apiUrl}/${path}`, timeout: REQUEST_TIMEOUT_MS });
 
 @Component({
-  imports: [FormField, FormRoot, RouterLink],
+  imports: [FormField, FormRoot, RouterLink, StatusBadge],
   selector: 'app-view-allocation',
   styleUrl: './view-allocation.css',
   templateUrl: './view-allocation.html',

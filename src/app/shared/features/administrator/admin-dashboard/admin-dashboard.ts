@@ -9,6 +9,7 @@ import { environment } from '../../../../../environments/environment';
 import { Resources } from '../../../../core/services/resources';
 import { isNotFoundError, loadErrorMessage, REQUEST_TIMEOUT_MS } from '../../../../core/utils/application-status';
 import { HostelSummary, sameName, summarise } from '../../../../core/utils/resources';
+import { StatusBadge } from '../../../components/status-badge/status-badge';
 
 const ROOMS_SHOWN = 60;
 const get = (path: string) => ({ url: `${environment.apiUrl}/${path}`, timeout: REQUEST_TIMEOUT_MS });
@@ -17,7 +18,7 @@ interface HostelDraft { hostelNo: string; hostelName: string; capacity: number |
 const NEW_HOSTEL: HostelDraft = { hostelNo: '', hostelName: '', capacity: null, type: '' };
 
 @Component({
-  imports: [FormField, FormRoot, NgTemplateOutlet],
+  imports: [FormField, FormRoot, NgTemplateOutlet, StatusBadge],
   selector: 'app-admin-dashboard',
   styleUrl: './admin-dashboard.css',
   templateUrl: './admin-dashboard.html',

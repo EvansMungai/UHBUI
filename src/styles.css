@@ -20,9 +20,9 @@
 }
 
 @theme {
-    --color-primary: #F8FAFC;
+    --color-primary: oklch(0.985 0.004 240);
     --color-primary-alt: #171F2E;
-    --color-secondary: #D5EEF9;
+    --color-secondary: oklch(0.935 0.033 232);
     --color-accent: #33B0EB;
     --color-neutral: #080F0f;
     --color-info: #00aefb;
@@ -32,12 +32,18 @@
     --color-error: #ff6c75;
 
     /* Landing additions: AA-safe strong accent and ink for text on light and dark grounds. */
-    --color-accent-strong: #0A6BA3;
-    --color-accent-strong-hover: #085780;
-    --color-ink: #12202F;
-    --color-ink-soft: #3D4F63;
+    --color-accent-strong: oklch(0.5 0.11 242);
+    --color-accent-strong-hover: oklch(0.43 0.095 242);
+    --color-ink: oklch(0.24 0.035 250);
+    --color-ink-soft: oklch(0.42 0.04 250);
     /* App canvas: a quiet ink-blue tint, so colour on a surface means something. */
-    --color-canvas: #EEF3F7;
+    --color-canvas: oklch(0.953 0.009 240);
+    /* Light layers, lowest to highest: canvas, sunken (inside a card), surface. */
+    --color-sunken: oklch(0.972 0.007 240);
+    --color-surface: oklch(0.993 0.003 240);
+    /* Borders: quiet for layout, strong (3:1) for the edge of a control. */
+    --color-line: oklch(0.9 0.014 240);
+    --color-line-strong: oklch(0.62 0.03 245);
     --color-canvas-alt: #0F1622;
     --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
     --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
@@ -46,6 +52,8 @@
 @layer base {
     :root { color-scheme: light; accent-color: var(--color-accent-strong); }
     :root.dark, .dark { color-scheme: dark; accent-color: var(--color-accent); }
+    body { color: var(--color-ink); }
+    :where(.dark) body, body:where(.dark) { color: CanvasText; }
     ::selection { background: var(--color-secondary); color: var(--color-ink); }
     :where(a, button, summary, [tabindex]):focus-visible { outline: 3px solid var(--color-accent-strong); outline-offset: 2px; }
     :where(.dark) :where(a, button, summary, [tabindex]):focus-visible { outline-color: var(--color-accent); }
@@ -53,25 +61,38 @@
 
 @layer components {
     .control {
-        @apply mt-1 block min-h-11 w-full rounded-lg border border-ink/30 bg-white px-3 text-[1rem] font-normal text-ink dark:border-white/30 dark:bg-primary-alt dark:text-white;
+        @apply mt-1 block min-h-11 w-full rounded-lg border border-line-strong bg-surface px-3 text-[1rem] font-normal text-ink dark:border-white/30 dark:bg-primary-alt dark:text-white;
     }
-    .control:read-only:not(select), .control:disabled { @apply bg-canvas dark:bg-white/5; }
+    .control[aria-invalid="true"] { @apply border-red-700 dark:border-red-300; }
+    .control:focus-visible { outline: 3px solid var(--color-accent-strong); outline-offset: 1px; }
+    :where(.dark) .control:focus-visible { outline-color: var(--color-accent); }
+    .control:read-only:not(select), .control:disabled { @apply bg-sunken dark:bg-white/5; }
     .btn-link { @apply min-h-11 font-semibold text-accent-strong underline underline-offset-4 dark:text-accent; }
     .field-problem { @apply block font-normal text-red-700 dark:text-red-300; }
-    .inset-panel { @apply mt-3 rounded-lg border border-ink/20 bg-canvas p-4 dark:border-white/20 dark:bg-white/5; }
+    .inset-panel { @apply mt-3 rounded-lg border border-line bg-sunken p-4 dark:border-white/20 dark:bg-white/5; }
     .surface {
         display: block;
         width: 100%;
         min-width: 0;
         border-radius: 1rem;
-        border: 1px solid rgb(18 32 47 / 0.1);
-        background: #fff;
+        border: 1px solid var(--color-line);
+        background: var(--color-surface);
         box-shadow: 0 1px 2px rgb(18 32 47 / 0.06), 0 8px 24px -16px rgb(18 32 47 / 0.18);
     }
     :where(.dark) .surface {
         border-color: rgb(255 255 255 / 0.1);
         background: var(--color-primary-alt);
     }
+    .tone-pending { border-color: oklch(0.83 0.1 80); background-color: oklch(0.955 0.05 88); color: oklch(0.42 0.09 62); }
+    .tone-accepted { border-color: oklch(0.82 0.09 155); background-color: oklch(0.952 0.042 157); color: oklch(0.39 0.09 156); }
+    .tone-rejected { border-color: oklch(0.83 0.08 22); background-color: oklch(0.953 0.024 20); color: oklch(0.43 0.15 27); }
+    .tone-info { border-color: oklch(0.82 0.07 240); background-color: oklch(0.95 0.028 236); color: oklch(0.4 0.095 244); }
+    .tone-neutral { border-color: var(--color-line); background-color: var(--color-sunken); color: var(--color-ink); }
+    :where(.dark) .tone-pending { border-color: var(--color-amber-800); background-color: var(--color-amber-950); color: var(--color-amber-100); }
+    :where(.dark) .tone-accepted { border-color: var(--color-green-800); background-color: var(--color-green-950); color: var(--color-green-100); }
+    :where(.dark) .tone-rejected { border-color: var(--color-red-800); background-color: var(--color-red-950); color: var(--color-red-100); }
+    :where(.dark) .tone-info { border-color: var(--color-sky-800); background-color: var(--color-sky-950); color: var(--color-sky-100); }
+    :where(.dark) .tone-neutral { border-color: rgb(255 255 255 / 0.15); background-color: var(--color-primary-alt); color: #fff; }
     .btn-primary,
     .btn-ghost {
         display: inline-flex;

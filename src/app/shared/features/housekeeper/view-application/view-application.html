@@ -69,7 +69,7 @@
 
         <div class="p-6">
             <h2 class="font-display text-lg font-bold">Needs assessment</h2>
-            <dl class="mt-2 divide-y divide-ink/10 dark:divide-white/10">
+            <dl class="mt-2 divide-y divide-line dark:divide-white/10">
                 <div class="py-3">
                     <dt class="text-sm text-ink-soft dark:text-slate-300">Why they should be considered</dt>
                     <dd class="max-w-prose wrap-anywhere">{{ application.reasonsForConsideration || 'No reason given' }}</dd>
@@ -98,7 +98,7 @@
                 <legend class="sr-only">Accept or reject</legend>
                 <div class="flex flex-wrap gap-3">
                     @for (option of [['Accepted', 'Accept'], ['Rejected', 'Reject']]; track option[0]) {
-                    <label class="flex min-h-11 min-w-32 items-center gap-3 rounded-lg border border-ink/30 px-4 font-semibold has-checked:border-accent-strong has-checked:bg-secondary dark:border-white/30 dark:has-checked:border-accent dark:has-checked:bg-accent/20">
+                    <label class="flex min-h-11 min-w-32 items-center gap-3 rounded-lg border border-line-strong px-4 font-semibold has-checked:border-accent-strong has-checked:bg-secondary dark:border-white/30 dark:has-checked:border-accent dark:has-checked:bg-accent/20">
                         <input type="radio" [formField]="decisionForm.status" [value]="option[0]" class="size-4 accent-accent-strong" />
                         {{ option[1] }}
                     </label>
@@ -126,7 +126,7 @@
                 <legend class="font-semibold">Hostel</legend>
                 <div class="mt-2 grid gap-2">
                     @for (hostel of hostels(); track hostel.hostelNo) {
-                    <label class="flex min-h-11 items-center gap-3 rounded-lg border border-ink/30 px-4 py-2 has-checked:border-accent-strong has-checked:bg-secondary dark:border-white/30 dark:has-checked:border-accent dark:has-checked:bg-accent/20">
+                    <label class="flex min-h-11 items-center gap-3 rounded-lg border border-line-strong px-4 py-2 has-checked:border-accent-strong has-checked:bg-secondary dark:border-white/30 dark:has-checked:border-accent dark:has-checked:bg-accent/20">
                         <input type="radio" [formField]="decisionForm.preferredHostel" [value]="hostel.hostelName" class="size-4 shrink-0 accent-accent-strong" />
                         <span class="min-w-0 wrap-anywhere">
                             {{ hostel.hostelName }}
@@ -160,7 +160,7 @@
         </form>
 
         @if (confirming()) {
-        <div class="mt-5 rounded-lg border border-ink/20 bg-canvas p-4 dark:border-white/20 dark:bg-white/5">
+        <div class="mt-5 rounded-lg border border-line bg-sunken p-4 dark:border-white/20 dark:bg-white/5">
             <p class="wrap-anywhere">
                 {{ decision().status === 'Accepted' ? 'Accept' : 'Reject' }} the application from
                 <strong>{{ studentName() || application.registrationNo }}</strong>

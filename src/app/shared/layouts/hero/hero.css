@@ -6,8 +6,8 @@
     flex: none;
     border-radius: 9999px;
 }
-.dot-done { background: #0a6ba3; color: #fff; }
-.dot-active { background: #fff; border: 3px solid #0a6ba3; box-shadow: 0 0 0 5px rgb(10 107 163 / 0.18); }
+.dot-done { background: var(--color-accent-strong); color: #fff; }
+.dot-active { background: var(--color-surface); border: 3px solid var(--color-accent-strong); box-shadow: 0 0 0 5px rgb(10 107 163 / 0.18); }
 .dot-todo { background: transparent; border: 2px dashed #7a8aa0; }
 :host-context(.dark) .dot-active { background: #171f2e; border-color: #7cc7f2; box-shadow: 0 0 0 5px rgb(124 199 242 / 0.2); }
 :host-context(.dark) .dot-done { background: #33b0eb; color: #08202f; }

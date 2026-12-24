@@ -4,15 +4,15 @@
     width: 100%;
     min-height: 3rem;
     border-radius: 0.75rem;
-    border: 1px solid #6b7c92; /* 4:1 on white, so the edge of the field is visible */
-    background: #fff;
-    color: #12202f;
+    border: 1px solid var(--color-line-strong);
+    background: var(--color-surface);
+    color: var(--color-ink);
     padding: 0.625rem 0.75rem;
     font-size: 1rem;
 }
-.field:focus-visible { outline: 3px solid #0a6ba3; outline-offset: 1px; }
+.field:focus-visible { outline: 3px solid var(--color-accent-strong); outline-offset: 1px; }
 .field[aria-invalid="true"] { border-color: #b91c1c; }
-.field-readonly { background: #eef3f7; }
+.field-readonly { background: var(--color-sunken); }
 
 .choice {
     display: flex;
@@ -22,10 +22,10 @@
     align-items: center;
     gap: 0.5rem;
     border-radius: 0.75rem;
-    border: 1px solid #6b7c92;
+    border: 1px solid var(--color-line-strong);
     padding: 0 1rem;
 }
-.choice:has(input:checked) { border-color: #0a6ba3; box-shadow: inset 0 0 0 1px #0a6ba3; background: #e8f4fb; font-weight: 600; }
+.choice:has(input:checked) { border-color: var(--color-accent-strong); box-shadow: inset 0 0 0 1px var(--color-accent-strong); background: var(--color-secondary); font-weight: 600; }
 
 :host-context(.dark) .field { border-color: #7d8ea6; background: #0f1622; color: #fff; }
 :host-context(.dark) .field:focus-visible { outline-color: #33b0eb; }

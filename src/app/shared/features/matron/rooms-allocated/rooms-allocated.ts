@@ -6,6 +6,7 @@ import { HostelData, RoomData } from '../../../../core/models/hostel';
 import { environment } from '../../../../../environments/environment';
 import { isNotFoundError, loadErrorMessage, REQUEST_TIMEOUT_MS, statusKey, statusStyle } from '../../../../core/utils/application-status';
 import { occupies, roomHolders } from '../../../../core/utils/allocations';
+import { StatusBadge } from '../../../components/status-badge/status-badge';
 
 const PAGE_SIZE = 20;
 const get = (path: string) => ({ url: `${environment.apiUrl}/${path}`, timeout: REQUEST_TIMEOUT_MS });
@@ -13,7 +14,7 @@ const get = (path: string) => ({ url: `${environment.apiUrl}/${path}`, timeout: 
 interface Allocation { application: ApplicationData; hostel: string; problems: string[]; }
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, StatusBadge],
   selector: 'app-rooms-allocated',
   styleUrl: './rooms-allocated.css',
   templateUrl: './rooms-allocated.html',

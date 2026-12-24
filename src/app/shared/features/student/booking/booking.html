@@ -1,15 +1,11 @@
 <div class="mx-auto w-full max-w-3xl space-y-6 text-ink dark:text-white">
     <div>
         <h1 class="font-display text-balance text-3xl font-bold tracking-tight">Book a room</h1>
-        <p class="mt-2 max-w-prose text-ink-soft dark:text-slate-300">Welcome to the hostel booking page! This is the
-            first step towards securing your place in our on-campus accommodation. To apply for internal hostel booking,
-            please fill out the form below with accurate and complete information. This information will help us process
-            your application efficiently and match you to the most suitable accommodation. We're here to make your stay
-            comfortable and convenient — Welcome Home!</p>
+        <p class="mt-2 max-w-prose text-ink-soft dark:text-slate-300">Choose a hostel, then answer the needs assessment.</p>
     </div>
 
     @if (needsRegistration()) {
-    <section class="rounded-2xl border border-accent/50 bg-secondary p-6 sm:p-8 dark:border-accent/30 dark:bg-accent/10">
+    <section class="rounded-2xl border border-accent-strong/30 bg-secondary p-6 sm:p-8 dark:border-accent/30 dark:bg-accent/10">
         <h2 class="font-display text-2xl font-bold tracking-tight">Finish your registration first</h2>
         <p class="mt-2 mb-5 max-w-prose">We need your student details before you can apply for a room.</p>
         <a routerLink="/uhb/student/register" class="btn-primary">Add your details</a>
@@ -28,7 +24,7 @@
     @else {
 
     @if (pendingApplication(); as pending) {
-    <p class="rounded-2xl border border-amber-300 bg-amber-50 p-4 text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-100">
+    <p class="rounded-2xl tone-pending border p-4">
         You already have a pending application for {{ pending.applicationPeriod }}.
         <a routerLink="/uhb/student/application-details" class="font-semibold underline underline-offset-4">View it</a>
     </p>
@@ -45,7 +41,7 @@
     <form [formRoot]="bookingForm" novalidate class="space-y-6">
         @if (showSummary() && bookingForm().errorSummary().length) {
         <div #summary tabindex="-1" role="alert"
-            class="rounded-2xl border border-red-300 bg-red-50 p-5 text-red-900 dark:border-red-800 dark:bg-red-950 dark:text-red-100">
+            class="rounded-2xl tone-rejected border p-5">
             <h2 class="font-semibold">Check these answers before you send</h2>
             <ul class="mt-2">
                 @for (error of bookingForm().errorSummary(); track $index) {
@@ -100,7 +96,7 @@
             <h2 class="font-display text-lg font-bold" aria-hidden="true">Needs assessment</h2>
             <p class="mt-1 text-sm text-ink-soft dark:text-slate-300">You can't attach evidence on this form.</p>
 
-            <div class="mt-4 divide-y divide-ink/10 dark:divide-white/10">
+            <div class="mt-4 divide-y divide-line dark:divide-white/10">
                 <div class="py-4">
                     <ng-container *ngTemplateOutlet="yesNo; context: { field: bookingForm.disability, question: 'Do you live with any disability?' }" />
                     @if (bookingModel().disability === 'Yes') {
@@ -166,7 +162,7 @@
         </section>
 
         @if (submitError()) {
-        <div role="alert" class="rounded-2xl border border-red-300 bg-red-50 p-5 text-red-900 dark:border-red-800 dark:bg-red-950 dark:text-red-100">
+        <div role="alert" class="rounded-2xl tone-rejected border p-5">
             <p class="font-semibold">Your application was not sent</p>
             <p>{{ submitError() }} Your answers are still here.</p>
         </div>

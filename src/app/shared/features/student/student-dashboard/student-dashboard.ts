@@ -53,7 +53,7 @@ export class StudentDashboard {
   applicationColumns: TableColumn<ApplicationData>[] = [
     { key: 'applicationPeriod', label: 'Period' },
     { key: 'preferredHostel', label: 'Hostel' },
-    { key: 'status', label: 'Status' },
+    { key: 'status', label: 'Status', status: true },
   ];
   newestFirst = computed(() => newestFirst(this.applications()));
   currentApplication = computed(() => this.newestFirst()[0]);

@@ -36,10 +36,10 @@
     <p role="alert">We could not load the room list, so rooms in the wrong hostel are not flagged.</p>
     }
     <section class="surface overflow-hidden" aria-label="Allocations">
-        <div class="flex flex-wrap items-end gap-4 border-b border-ink/10 p-4 sm:p-6 dark:border-white/10">
+        <div class="flex flex-wrap items-end gap-4 border-b border-line p-4 sm:p-6 dark:border-white/10">
             <label class="grow text-sm font-semibold sm:max-w-sm">Registration number, room or hostel
                 <input type="search" [value]="query()" (input)="query.set($any($event.target).value)"
-                    class="mt-1 block min-h-11 w-full rounded-lg border border-ink/30 bg-white px-3 text-[1rem] font-normal dark:border-white/30 dark:bg-primary-alt" />
+                    class="mt-1 block min-h-11 w-full rounded-lg border border-line-strong bg-surface px-3 text-[1rem] font-normal dark:border-white/30 dark:bg-primary-alt" />
             </label>
             @if (problemCount()) {
             <label class="flex min-h-11 items-center gap-2 font-semibold">
@@ -51,19 +51,18 @@
 
         <p class="sr-only" role="status">{{ results().length }} allocations listed</p>
 
-        <ul class="divide-y divide-ink/10 dark:divide-white/10">
+        <ul class="divide-y divide-line dark:divide-white/10">
             @for (row of rows(); track row.application.applicationNo) {
             <li>
                 <a [routerLink]="['/uhb/matron/view-allocation', row.application.applicationNo]"
-                    class="grid gap-x-4 gap-y-1 px-4 py-4 hover:bg-canvas focus-visible:-outline-offset-2 sm:px-6 md:grid-cols-[1.4fr_6rem_1.2fr_1.4fr_7rem] md:items-center dark:hover:bg-white/5">
+                    class="grid gap-x-4 gap-y-1 px-4 py-4 hover:bg-sunken focus-visible:-outline-offset-2 sm:px-6 md:grid-cols-[1.4fr_6rem_1.2fr_1.4fr_7rem] md:items-center dark:hover:bg-white/5">
                     <span class="min-w-0 wrap-anywhere">{{ row.hostel }}</span>
                     <span class="font-semibold tabular-nums"><span class="sr-only">, </span>Room {{ row.application.roomNo }}</span>
                     <span class="min-w-0 wrap-anywhere"><span class="sr-only">, period </span>{{ row.application.applicationPeriod }}</span>
                     <span class="min-w-0 wrap-anywhere"><span class="sr-only">, </span>{{ row.application.registrationNo }}</span>
-                    <span class="justify-self-start rounded-full border px-3 py-0.5 text-sm font-semibold"
-                        [class]="statusStyle(row.application).panel">{{ row.application.status }}</span>
+                    <app-status-badge class="justify-self-start" [tone]="statusStyle(row.application).tone">{{ row.application.status }}</app-status-badge>
                     @for (problem of row.problems; track problem) {
-                    <span class="col-span-full text-sm font-semibold text-red-700 dark:text-red-300">{{ problem }}</span>
+                    <app-status-badge class="col-span-full justify-self-start whitespace-normal!" tone="rejected">{{ problem }}</app-status-badge>
                     }
                 </a>
             </li>
@@ -75,7 +74,7 @@
 
         @if (totalPages() > 1) {
         <nav aria-label="Pages"
-            class="flex flex-wrap items-center justify-between gap-3 border-t border-ink/10 p-4 sm:px-6 dark:border-white/10">
+            class="flex flex-wrap items-center justify-between gap-3 border-t border-line p-4 sm:px-6 dark:border-white/10">
             <span class="text-sm tabular-nums">{{ firstRow() }}–{{ firstRow() + rows().length - 1 }} of {{ results().length }}</span>
             <span class="flex gap-2">
                 <button type="button" [disabled]="currentPage() === 1" (click)="currentPage.set(currentPage() - 1)"

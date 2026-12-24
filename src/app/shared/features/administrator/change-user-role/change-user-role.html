@@ -31,7 +31,7 @@
     }
     @else {
     <section class="surface overflow-hidden" aria-label="Accounts">
-        <div class="grid gap-3 border-b border-ink/10 p-4 sm:grid-cols-2 sm:p-6 dark:border-white/10">
+        <div class="grid gap-3 border-b border-line p-4 sm:grid-cols-2 sm:p-6 dark:border-white/10">
             <label class="text-sm font-semibold">Username
                 <input type="search" [value]="query()" (input)="query.set($any($event.target).value)" class="control" />
             </label>
@@ -46,7 +46,7 @@
         </div>
         <p class="sr-only" role="status">{{ results().length }} accounts listed</p>
 
-        <ul class="divide-y divide-ink/10 dark:divide-white/10">
+        <ul class="divide-y divide-line dark:divide-white/10">
             @for (account of rows(); track account.userName) {
             <li class="px-4 py-2 sm:px-6">
                 <div class="flex flex-wrap items-center gap-x-5">
@@ -98,7 +98,7 @@
 
         @if (totalPages() > 1) {
         <nav aria-label="Pages"
-            class="flex flex-wrap items-center justify-between gap-3 border-t border-ink/10 p-4 sm:px-6 dark:border-white/10">
+            class="flex flex-wrap items-center justify-between gap-3 border-t border-line p-4 sm:px-6 dark:border-white/10">
             <span class="text-sm tabular-nums">{{ firstRow() }}–{{ firstRow() + rows().length - 1 }} of {{ results().length }}</span>
             <span class="flex gap-2">
                 <button type="button" [disabled]="currentPage() === 1" (click)="currentPage.set(currentPage() - 1)"

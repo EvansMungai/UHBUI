@@ -5,6 +5,7 @@ import { ApplicationData } from '../../../../core/models/application';
 import { environment } from '../../../../../environments/environment';
 import { isNotFoundError, loadErrorMessage, REQUEST_TIMEOUT_MS, statusStyle } from '../../../../core/utils/application-status';
 import { queue, QueueTab, tabOf } from '../../../../core/utils/review-queue';
+import { StatusBadge } from '../../../components/status-badge/status-badge';
 
 const PAGE_SIZE = 20;
 const TABS: { id: QueueTab; label: string }[] = [
@@ -14,7 +15,7 @@ const TABS: { id: QueueTab; label: string }[] = [
 ];
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, StatusBadge],
   selector: 'app-review-applications',
   styleUrl: './review-applications.css',
   templateUrl: './review-applications.html',

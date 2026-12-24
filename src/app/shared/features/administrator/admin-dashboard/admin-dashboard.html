@@ -112,9 +112,9 @@
             {{ summary.held }} with a student.
         </p>
         @if (summary.rooms.length < summary.capacity) {
-        <p class="font-semibold text-amber-800 dark:text-amber-200">{{ summary.capacity - summary.rooms.length }} rooms still to add.</p>
+        <app-status-badge class="mt-2 mr-2" tone="pending">{{ summary.capacity - summary.rooms.length }} rooms still to add</app-status-badge>
         } @else if (summary.rooms.length > summary.capacity) {
-        <p class="font-semibold text-red-700 dark:text-red-300">{{ summary.rooms.length - summary.capacity }} more rooms than the hostel has.</p>
+        <app-status-badge class="mt-2 whitespace-normal!" tone="rejected">{{ summary.rooms.length - summary.capacity }} more rooms than the hostel has</app-status-badge>
         }
 
         <div class="mt-3 flex flex-wrap gap-x-5">
@@ -150,7 +150,7 @@
         }
 
         @if (open() === summary.hostel.hostelNo || summary.matched) {
-        <div class="mt-4 border-t border-ink/10 pt-4 dark:border-white/10">
+        <div class="mt-4 border-t border-line pt-4 dark:border-white/10">
             @if (open() === summary.hostel.hostelNo) {
             @if (summary.rooms.length < summary.capacity) {
             <form [formRoot]="roomForm" class="flex flex-wrap items-end gap-3">
@@ -168,12 +168,13 @@
             }
 
             @if (summary.matches.length) {
-            <ul class="mt-4 divide-y divide-ink/10 dark:divide-white/10">
+            <ul class="mt-4 divide-y divide-line dark:divide-white/10">
                 @for (room of showAll() ? summary.matches : summary.matches.slice(0, roomsShown); track room.roomNo) {
                 <li class="py-1">
                     <div class="flex flex-wrap items-center gap-x-5">
                         <span class="mr-auto min-w-0 font-semibold tabular-nums wrap-anywhere">{{ room.roomNo }}</span>
-                        @if (isHeld(room)) { <span class="text-sm">Has a student</span> }
+                        @if (isHeld(room)) { <app-status-badge tone="neutral">Has a student</app-status-badge> }
+                        @else if (!usageUnknown()) { <app-status-badge tone="accepted">Free</app-status-badge> }
                         <button type="button" (click)="moving.set(room.roomNo); deleting.set('')" class="btn-link">
                             Move<span class="sr-only"> room {{ room.roomNo }}</span>
                         </button>

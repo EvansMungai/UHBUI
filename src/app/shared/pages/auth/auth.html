@@ -1,50 +1,50 @@
-<div class="min-h-screen flex items-center justify-center px-4 py-6 bg-secondary dark:bg-gray-950">
+<div class="min-h-screen flex items-center justify-center px-4 py-6 bg-canvas dark:bg-gray-950">
     <div
-        class="flex flex-col items-center bg-primary dark:bg-primary-alt rounded-2xl lg:items-start w-full lg:w-[55%] p-6 sm:p-10 mx-auto">
-        <div class="flex gap-6 border-b border-gray-200 dark:border-gray-800 mb-8 w-full" role="tablist"
+        class="flex flex-col items-center border border-line bg-surface dark:border-transparent dark:bg-primary-alt rounded-2xl lg:items-start w-full lg:w-[55%] p-6 sm:p-10 mx-auto">
+        <div class="flex gap-6 border-b border-line dark:border-gray-800 mb-8 w-full" role="tablist"
             aria-label="Authentication">
             <button type="button" role="tab" [attr.aria-selected]="activeTab === 'signup'" (click)="setTab('signup')"
                 class="px-1 pb-3 text-sm font-semibold border-b-2 transition-colors"
                 [class.border-accent-strong]="activeTab === 'signup'" [class.text-ink]="activeTab === 'signup'"
                 [class.dark:text-white]="activeTab === 'signup'" [class.dark:border-sky-300]="activeTab === 'signup'" [class.border-transparent]="activeTab !== 'signup'"
-                [class.text-gray-600]="activeTab !== 'signup'" [class.dark:text-gray-400]="activeTab !== 'signup'">
+                [class.text-ink-soft]="activeTab !== 'signup'" [class.dark:text-gray-400]="activeTab !== 'signup'">
                 Sign up
             </button>
             <button type="button" role="tab" [attr.aria-selected]="activeTab === 'signin'" (click)="setTab('signin')"
                 class="px-1 pb-3 text-sm font-semibold border-b-2 transition-colors"
                 [class.border-accent-strong]="activeTab === 'signin'" [class.text-ink]="activeTab === 'signin'"
                 [class.dark:text-white]="activeTab === 'signin'" [class.dark:border-sky-300]="activeTab === 'signin'" [class.border-transparent]="activeTab !== 'signin'"
-                [class.text-gray-600]="activeTab !== 'signin'" [class.dark:text-gray-400]="activeTab !== 'signin'">
+                [class.text-ink-soft]="activeTab !== 'signin'" [class.dark:text-gray-400]="activeTab !== 'signin'">
                 Login
             </button>
         </div>
         <div class="w-full">
             @if (activeTab === 'signup') {
             <section role="tabpanel" aria-labelledby="signup-tab">
-                <div class="text-gray-900 dark:text-white text-center lg:text-left mb-8">
+                <div class="text-ink dark:text-white text-center lg:text-left mb-8">
                     <h2 class="text-3xl font-semibold mb-2">
                         Create your account
                     </h2>
-                    <p class="text-gray-500 dark:text-gray-400">
+                    <p class="text-ink-soft dark:text-gray-400">
                         Start your booking today.
                     </p>
                 </div>
                 <form [formRoot]="signUpForm" class="space-y-5 w-full">
                     <div>
                         <label for="signup-username"
-                            class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                            class="block text-sm font-medium text-ink dark:text-gray-300 mb-1">
                             Username
                         </label>
                         <div class="relative">
                             <svg xmlns="http://www.w3.org/2000/svg"
-                                class="absolute left-4 top-1/2 -translate-y-1/2 size-5 text-gray-500 pointer-events-none"
+                                class="absolute left-4 top-1/2 -translate-y-1/2 size-5 text-ink-soft pointer-events-none"
                                 fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                             </svg>
                             <input id="signup-username" type="text" [formField]="signUpForm.userName"
                                 placeholder="username"
-                                class="w-full h-12 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-950 text-gray-900 dark:text-white pl-12 pr-4 text-[1rem] outline-none transition focus:border-accent-strong focus:ring-2 focus:ring-accent-strong/30 dark:focus:border-sky-300 dark:focus:ring-sky-300/40 placeholder:text-gray-500 dark:placeholder:text-gray-400" />
+                                class="w-full h-12 rounded-lg border border-line-strong dark:border-gray-700 bg-surface dark:bg-gray-950 text-ink dark:text-white pl-12 pr-4 text-[1rem] outline-none transition focus:border-accent-strong focus:ring-2 focus:ring-accent-strong/30 dark:focus:border-sky-300 dark:focus:ring-sky-300/40 placeholder:text-ink-soft dark:placeholder:text-gray-400" />
                         </div>
                         @if (signUpForm.userName().touched() && signUpForm.userName().invalid()) {
                         <p class="mt-1.5 text-xs font-medium text-red-700 dark:text-red-300">
@@ -55,54 +55,54 @@
                     <div>
                         <div class="flex justify-between items-center mb-1">
                             <label for="signup-password"
-                                class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                                class="block text-sm font-medium text-ink dark:text-gray-300">
                                 Password
                             </label>
-                            <span class="text-xs text-gray-600 dark:text-gray-400">
+                            <span class="text-xs text-ink-soft dark:text-gray-400">
                                 Min. 6 Chars
                             </span>
                         </div>
                         <div class="relative">
                             <svg xmlns="http://www.w3.org/2000/svg"
-                                class="absolute left-4 top-1/2 -translate-y-1/2 size-5 text-gray-500 pointer-events-none"
+                                class="absolute left-4 top-1/2 -translate-y-1/2 size-5 text-ink-soft pointer-events-none"
                                 fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                             </svg>
                             <input id="signup-password" type="password" [formField]="signUpForm.password"
                                 autocomplete="new-password" placeholder="••••••••"
-                                class="w-full h-12 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-950 text-gray-900 dark:text-white pl-12 pr-4 text-[1rem] outline-none transition focus:border-accent-strong focus:ring-2 focus:ring-accent-strong/30 dark:focus:border-sky-300 dark:focus:ring-sky-300/40 placeholder:text-gray-500 dark:placeholder:text-gray-400" />
+                                class="w-full h-12 rounded-lg border border-line-strong dark:border-gray-700 bg-surface dark:bg-gray-950 text-ink dark:text-white pl-12 pr-4 text-[1rem] outline-none transition focus:border-accent-strong focus:ring-2 focus:ring-accent-strong/30 dark:focus:border-sky-300 dark:focus:ring-sky-300/40 placeholder:text-ink-soft dark:placeholder:text-gray-400" />
                         </div>
                         @if (signUpForm.password().touched() && signUpForm.password().invalid()) {
                         <p class="mt-1.5 text-xs font-medium text-red-700 dark:text-red-300" role="alert">Your password does not meet all the requirements below.</p>
                         }
                         <div class="mt-1.5 text-xs" aria-live="polite">
                             <p [class.text-green-700]="passwordRequirements().minLength" [class.dark:text-green-400]="passwordRequirements().minLength" [class.dark:text-gray-400]="!passwordRequirements().minLength"
-                                [class.text-gray-600]="!passwordRequirements().minLength">
+                                [class.text-ink-soft]="!passwordRequirements().minLength">
                                 {{ passwordRequirements().minLength ? '✓' : '○' }}
                                 At least 6 characters
                             </p>
 
                             <p [class.text-green-700]="passwordRequirements().uppercase" [class.dark:text-green-400]="passwordRequirements().uppercase" [class.dark:text-gray-400]="!passwordRequirements().uppercase"
-                                [class.text-gray-600]="!passwordRequirements().uppercase">
+                                [class.text-ink-soft]="!passwordRequirements().uppercase">
                                 {{ passwordRequirements().uppercase ? '✓' : '○' }}
                                 At least one uppercase letter
                             </p>
 
                             <p [class.text-green-700]="passwordRequirements().lowercase" [class.dark:text-green-400]="passwordRequirements().lowercase" [class.dark:text-gray-400]="!passwordRequirements().lowercase"
-                                [class.text-gray-600]="!passwordRequirements().lowercase">
+                                [class.text-ink-soft]="!passwordRequirements().lowercase">
                                 {{ passwordRequirements().lowercase ? '✓' : '○' }}
                                 At least one lowercase letter
                             </p>
 
                             <p [class.text-green-700]="passwordRequirements().digit" [class.dark:text-green-400]="passwordRequirements().digit" [class.dark:text-gray-400]="!passwordRequirements().digit"
-                                [class.text-gray-600]="!passwordRequirements().digit">
+                                [class.text-ink-soft]="!passwordRequirements().digit">
                                 {{ passwordRequirements().digit ? '✓' : '○' }}
                                 At least one digit
                             </p>
 
                             <p [class.text-green-700]="passwordRequirements().special" [class.dark:text-green-400]="passwordRequirements().special" [class.dark:text-gray-400]="!passwordRequirements().special"
-                                [class.text-gray-600]="!passwordRequirements().special">
+                                [class.text-ink-soft]="!passwordRequirements().special">
                                 {{ passwordRequirements().special ? '✓' : '○' }}
                                 At least one special character
                             </p>
@@ -130,29 +130,29 @@
             }
             @if (activeTab === 'signin') {
             <section role="tabpanel" aria-labelledby="signin-tab">
-                <div class="text-gray-900 dark:text-white text-center lg:text-left mb-8">
+                <div class="text-ink dark:text-white text-center lg:text-left mb-8">
                     <h2 class="text-3xl font-semibold mb-2">
                         Welcome back
                     </h2>
-                    <p class="text-gray-500 dark:text-gray-400">
+                    <p class="text-ink-soft dark:text-gray-400">
                         Sign in to continue to your account.
                     </p>
                 </div>
                 <form [formRoot]="loginForm" class="space-y-5 w-full">
                     <div>
                         <label for="signin-username"
-                            class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                            class="block text-sm font-medium text-ink dark:text-gray-300 mb-1">
                             Username
                         </label>
                         <div class="relative">
                             <svg xmlns="http://www.w3.org/2000/svg"
-                                class="absolute left-4 top-1/2 -translate-y-1/2 size-5 text-gray-500 pointer-events-none"
+                                class="absolute left-4 top-1/2 -translate-y-1/2 size-5 text-ink-soft pointer-events-none"
                                 fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                             </svg>
                             <input id="signin-username" type="text" placeholder="username" [formField]="loginForm.userName"
-                                class="w-full h-12 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-950 text-gray-900 dark:text-white pl-12 pr-4 text-[1rem] outline-none transition focus:border-accent-strong focus:ring-2 focus:ring-accent-strong/30 dark:focus:border-sky-300 dark:focus:ring-sky-300/40 placeholder:text-gray-500 dark:placeholder:text-gray-400" />
+                                class="w-full h-12 rounded-lg border border-line-strong dark:border-gray-700 bg-surface dark:bg-gray-950 text-ink dark:text-white pl-12 pr-4 text-[1rem] outline-none transition focus:border-accent-strong focus:ring-2 focus:ring-accent-strong/30 dark:focus:border-sky-300 dark:focus:ring-sky-300/40 placeholder:text-ink-soft dark:placeholder:text-gray-400" />
                         </div>
                         @if (loginForm.userName().touched() && loginForm.userName().invalid()) {
                         <p class="mt-1.5 text-xs font-medium text-red-700 dark:text-red-300">
@@ -162,19 +162,19 @@
                     </div>
                     <div>
                         <label for="signin-password"
-                            class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                            class="block text-sm font-medium text-ink dark:text-gray-300 mb-1">
                             Password
                         </label>
                         <div class="relative">
                             <svg xmlns="http://www.w3.org/2000/svg"
-                                class="absolute left-4 top-1/2 -translate-y-1/2 size-5 text-gray-500 pointer-events-none"
+                                class="absolute left-4 top-1/2 -translate-y-1/2 size-5 text-ink-soft pointer-events-none"
                                 fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                             </svg>
                             <input id="signin-password" type="password" [formField]="loginForm.password"
                                 autocomplete="current-password" placeholder="••••••••"
-                                class="w-full h-12 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-950 text-gray-900 dark:text-white pl-12 pr-4 text-[1rem] outline-none transition focus:border-accent-strong focus:ring-2 focus:ring-accent-strong/30 dark:focus:border-sky-300 dark:focus:ring-sky-300/40 placeholder:text-gray-500 dark:placeholder:text-gray-400" />
+                                class="w-full h-12 rounded-lg border border-line-strong dark:border-gray-700 bg-surface dark:bg-gray-950 text-ink dark:text-white pl-12 pr-4 text-[1rem] outline-none transition focus:border-accent-strong focus:ring-2 focus:ring-accent-strong/30 dark:focus:border-sky-300 dark:focus:ring-sky-300/40 placeholder:text-ink-soft dark:placeholder:text-gray-400" />
                         </div>
                         @if (loginForm.password().touched() && loginForm.password().getError('required')) {
                         <p class="mt-1.5 text-xs font-medium text-red-700 dark:text-red-300">
@@ -182,7 +182,7 @@
                         </p>
                         }
                     </div>
-                    <p class="-mt-3 px-1.5 text-xs text-gray-500 dark:text-gray-400">
+                    <p class="-mt-3 px-1.5 text-xs text-ink-soft dark:text-gray-400">
                         Forgot your password? Contact the accommodation office to have it reset.
                     </p>
                     <button type="submit" [disabled]="loginForm().invalid() || loading()"

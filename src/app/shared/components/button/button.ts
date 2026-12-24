@@ -14,7 +14,7 @@ export class Button {
   outlined = input<boolean>(false);
   rounded = input<boolean>(false);
   severity = input<'primary' | 'secondary' | 'success' | 'danger' | 'info' | 'warn'>('primary');
-  baseStyles = input<string>('border border-black shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5')
+  baseStyles = input<string>('border shadow-xs font-medium leading-5 rounded-base text-sm px-4 py-2.5')
 
   buttonStyles = computed(() => {
     const styles = [this.baseStyles()];
@@ -23,9 +23,9 @@ export class Button {
 
     if (this.severity() === 'primary') {
       if (this.outlined()) {
-        styles.push('border-blue-600 text-blue-600 bg-transparent hover:bg-blue-5');
+        styles.push('border-accent-strong text-accent-strong bg-transparent hover:bg-secondary');
       } else {
-        styles.push('border-blue-600 bg-blue-600 text-white hover:bg-blue-700');
+        styles.push('border-accent-strong bg-accent-strong text-white hover:bg-accent-strong-hover');
       }
     }
     else if (this.severity() === 'danger') {

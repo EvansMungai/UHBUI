@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
 import { StudentData } from '../../../../core/models/student';
 import { form, schema, FormRoot, FormField, required } from '@angular/forms/signals';
@@ -9,7 +10,7 @@ import { Router } from '@angular/router';
 import { AuthService } from '../../../../core/services/auth';
 
 @Component({
-  imports: [FormRoot, FormField],
+  imports: [FormRoot, FormField, NgTemplateOutlet],
   selector: 'app-student-registration',
   styleUrl: './student-registration.css',
   templateUrl: './student-registration.html',
@@ -23,13 +24,14 @@ export class StudentRegistration {
   loading = signal<boolean>(false);
   registrationModel = signal<StudentData>({ regNo: '', surname: '', firstName: '', secondName: '', gender: '' });
   registrationForm = form(this.registrationModel, schema(path => {
-    required(path.regNo, { message: "Registration number is required." });
-    required(path.surname, { message: "Surname is required." });
-    required(path.firstName, { message: "First Name is required." });
-    required(path.secondName, { message: "Last Name is required." });
-    required(path.gender, { message: "Gender is required." });
+    required(path.regNo, { message: "Enter your registration number." });
+    required(path.surname, { message: "Enter your surname." });
+    required(path.firstName, { message: "Enter your first name." });
+    required(path.secondName, { message: "Enter your second name." });
+    required(path.gender, { message: "Choose your gender." });
   }), {
     submission: {
+      onInvalid: (field) => field().errorSummary()[0]?.fieldTree().focusBoundControl(),
       action: async (field) => {
         this.loading.set(true);
         try {
@@ -41,7 +43,7 @@ export class StudentRegistration {
           this.router.navigate(['uhb/student'])
           this.toastService.add({
             severity: 'success',
-            summary: 'You have successfully registered your details',
+            summary: 'Your details are saved',
             life: 3000
           })
         } catch (err) {

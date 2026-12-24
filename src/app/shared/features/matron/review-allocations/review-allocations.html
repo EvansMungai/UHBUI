@@ -32,7 +32,7 @@
     }
     @else {
     <section class="surface overflow-hidden" aria-label="Applications">
-        <div class="space-y-4 border-b border-ink/10 p-4 sm:p-6 dark:border-white/10">
+        <div class="space-y-4 border-b border-line p-4 sm:p-6 dark:border-white/10">
             <div class="flex flex-wrap gap-2" role="group" aria-label="Status">
                 @for (item of tabs; track item.id) {
                 <button type="button" (click)="show({ tab: item.id === 'waiting' ? null : item.id })"
@@ -40,7 +40,7 @@
                     class="min-h-11 rounded-full border px-4 font-semibold"
                     [class]="activeTab() === item.id
                         ? 'border-accent-strong bg-accent-strong text-white dark:border-accent dark:bg-accent dark:text-ink'
-                        : 'border-ink/20 hover:bg-canvas dark:border-white/20 dark:hover:bg-white/10'">
+                        : 'border-line hover:bg-sunken dark:border-white/20 dark:hover:bg-white/10'">
                     {{ item.label }} <span class="tabular-nums">{{ counts()[item.id] }}</span>
                 </button>
                 }
@@ -48,11 +48,11 @@
             <div class="grid gap-3 sm:grid-cols-3">
                 <label class="text-sm font-semibold">Registration number
                     <input type="search" [value]="q() ?? ''" (input)="show({ q: $any($event.target).value || null })"
-                        class="mt-1 block min-h-11 w-full rounded-lg border border-ink/30 bg-white px-3 text-[1rem] font-normal dark:border-white/30 dark:bg-primary-alt" />
+                        class="mt-1 block min-h-11 w-full rounded-lg border border-line-strong bg-surface px-3 text-[1rem] font-normal dark:border-white/30 dark:bg-primary-alt" />
                 </label>
                 <label class="text-sm font-semibold">Hostel
                     <select (change)="show({ hostel: $any($event.target).value || null })"
-                        class="mt-1 block min-h-11 w-full rounded-lg border border-ink/30 bg-white px-3 text-[1rem] font-normal dark:border-white/30 dark:bg-primary-alt">
+                        class="mt-1 block min-h-11 w-full rounded-lg border border-line-strong bg-surface px-3 text-[1rem] font-normal dark:border-white/30 dark:bg-primary-alt">
                         <option value="">All hostels</option>
                         @for (name of hostels(); track name) {
                         <option [value]="name" [selected]="name === hostel()">{{ name }}</option>
@@ -61,7 +61,7 @@
                 </label>
                 <label class="text-sm font-semibold">Application period
                     <select (change)="show({ period: $any($event.target).value || null })"
-                        class="mt-1 block min-h-11 w-full rounded-lg border border-ink/30 bg-white px-3 text-[1rem] font-normal dark:border-white/30 dark:bg-primary-alt">
+                        class="mt-1 block min-h-11 w-full rounded-lg border border-line-strong bg-surface px-3 text-[1rem] font-normal dark:border-white/30 dark:bg-primary-alt">
                         <option value="">All periods</option>
                         @for (name of periods(); track name) {
                         <option [value]="name" [selected]="name === period()">{{ name }}</option>
@@ -74,24 +74,24 @@
         <p class="sr-only" role="status">{{ results().length }} applications listed</p>
 
         @if (rows().length) {
-        <div class="hidden grid-cols-[1.4fr_1.2fr_1.4fr_8rem] gap-4 bg-canvas px-6 py-2 text-sm font-semibold md:grid dark:bg-white/5"
+        <div class="hidden grid-cols-[1.4fr_1.2fr_1.4fr_8rem] gap-4 bg-sunken px-6 py-2 text-sm font-semibold md:grid dark:bg-white/5"
             aria-hidden="true">
             <span>Registration number</span><span>Period</span><span>Hostel</span><span>Room</span>
         </div>
-        <ul class="divide-y divide-ink/10 dark:divide-white/10">
+        <ul class="divide-y divide-line dark:divide-white/10">
             @for (row of rows(); track row.applicationNo) {
             <li>
                 <a [routerLink]="['view-allocation', row.applicationNo]" [queryParams]="queryParams()"
-                    class="grid gap-x-4 gap-y-1 px-4 py-4 hover:bg-canvas focus-visible:-outline-offset-2 sm:px-6 md:grid-cols-[1.4fr_1.2fr_1.4fr_8rem] md:items-center dark:hover:bg-white/5">
+                    class="grid gap-x-4 gap-y-1 px-4 py-4 hover:bg-sunken focus-visible:-outline-offset-2 sm:px-6 md:grid-cols-[1.4fr_1.2fr_1.4fr_8rem] md:items-center dark:hover:bg-white/5">
                     <span class="min-w-0 font-semibold wrap-anywhere">
                         <span class="sr-only">{{ activeTab() === 'waiting' ? 'Allocate a room to' : 'Change the room of' }} </span>
                         {{ row.registrationNo }}
                     </span>
                     <span class="min-w-0 wrap-anywhere"><span class="sr-only">, period </span>{{ row.applicationPeriod }}</span>
                     <span class="min-w-0 wrap-anywhere"><span class="sr-only">, hostel </span>{{ row.preferredHostel }}</span>
-                    <span class="justify-self-start font-semibold" [class]="row.roomNo ? 'tabular-nums' : 'text-amber-800 dark:text-amber-200'">
+                    <app-status-badge class="justify-self-start tabular-nums" [tone]="row.roomNo ? 'neutral' : 'pending'">
                         <span class="sr-only">, room </span>{{ row.roomNo || 'Not assigned' }}
-                    </span>
+                    </app-status-badge>
                 </a>
             </li>
             }
@@ -111,7 +111,7 @@
 
         @if (totalPages() > 1) {
         <nav aria-label="Pages"
-            class="flex flex-wrap items-center justify-between gap-3 border-t border-ink/10 p-4 sm:px-6 dark:border-white/10">
+            class="flex flex-wrap items-center justify-between gap-3 border-t border-line p-4 sm:px-6 dark:border-white/10">
             <span class="text-sm tabular-nums">{{ firstRow() }}–{{ firstRow() + rows().length - 1 }} of {{ results().length }}</span>
             <span class="flex gap-2">
                 <button type="button" [disabled]="currentPage() === 1" (click)="show({ page: currentPage() - 1 })"

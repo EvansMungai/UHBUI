@@ -4,7 +4,7 @@
         details such
         as applicant names, application period and application statuses are clearly displayed in a user-friendly table.
     </p>
-    <app-card [cardStyles]="'bg-primary dark:bg-primary-alt shadow-xl rounded-lg p-6 block mt-6 w-full'">
+    <div class="surface mt-6 p-6">
         @if (applicationResource.isLoading()) {
         <div class="flex items-center space-x-2 text-accent">
             <span class="animate-pulse">
@@ -56,5 +56,5 @@
         @else {
         <p class="dark:text-white text-gray-500">No room session active.</p>
         }
-    </app-card>
+    </div>
 </div>

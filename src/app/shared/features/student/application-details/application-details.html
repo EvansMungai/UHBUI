@@ -16,7 +16,7 @@
     </div>
 
     @if (!regNo) {
-    <section class="rounded-2xl border border-accent/50 bg-secondary p-6 sm:p-8 dark:border-accent/30 dark:bg-accent/10">
+    <section class="rounded-2xl border border-accent-strong/30 bg-secondary p-6 sm:p-8 dark:border-accent/30 dark:bg-accent/10">
         <h2 class="font-display text-2xl font-bold tracking-tight">Finish your registration</h2>
         <p class="mt-2 mb-5 max-w-prose">We don't have your student details yet.</p>
         <a routerLink="/uhb/student/register" class="btn-primary">Add your details</a>
@@ -79,7 +79,7 @@
 
         <div class="p-6">
             <h3 class="font-display text-lg font-bold">Your needs assessment answers</h3>
-            <dl class="mt-2 divide-y divide-ink/10 dark:divide-white/10">
+            <dl class="mt-2 divide-y divide-line dark:divide-white/10">
                 @for (item of answers(application); track item.question) {
                 <div class="py-3">
                     <dt class="text-sm text-ink-soft dark:text-slate-300">{{ item.question }}</dt>
@@ -98,7 +98,7 @@
     </article>
     }
     @empty {
-    <section class="rounded-2xl border border-accent/50 bg-secondary p-6 sm:p-8 dark:border-accent/30 dark:bg-accent/10">
+    <section class="rounded-2xl border border-accent-strong/30 bg-secondary p-6 sm:p-8 dark:border-accent/30 dark:bg-accent/10">
         <h2 class="font-display text-2xl font-bold tracking-tight">No applications yet</h2>
         <p class="mt-2 mb-5 max-w-prose">You haven't applied for a room.</p>
         <a routerLink="/uhb/student/booking" class="btn-primary">Book a room</a>

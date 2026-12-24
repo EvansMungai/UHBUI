@@ -1,4 +1,4 @@
-<div class="relative border border-ink/10 dark:border-white/10 rounded-lg overflow-hidden">
+<div class="relative border border-line dark:border-white/10 rounded-lg overflow-hidden">
     <div class="overflow-x-auto">
         <table [class]="tableStyles()">
             <thead [class]="headingStyles()">
@@ -18,13 +18,17 @@
                 <tr [class]="bodyStyles()">
                     @for (column of columns(); track column.key) {
                     <td class="px-2 sm:px-6 py-4 sm:whitespace-nowrap">
+                        @if (column.status) {
+                        <app-status-badge class="max-sm:px-2 max-sm:[&>svg]:hidden" [tone]="toneOf(row[column.key])">{{ row[column.key] || 'Pending' }}</app-status-badge>
+                        } @else {
                         {{ row[column.key] }}
+                        }
                     </td>
                     }
                     @if (showActionColumn()) {
                     <td>
                         <a [routerLink]="[actionColumnRoute(), row[actionColumnId()]!]"
-                            class="inline-flex py-2 px-5 font-medium text-center text-white rounded-lg bg-accent hover:ring-2 hover:ring-base hover:bg-secondary hover:text-accent dark:hover:bg-secondary">
+                            class="btn-primary">
                             Action
                         </a>
                     </td>

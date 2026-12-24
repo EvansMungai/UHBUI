@@ -1,0 +1,495 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-24T06:09:28+00:00",
+  "title": "Design System: UHB",
+  "extensions": {
+    "colorMeta": {
+      "campus-blue": {
+        "role": "primary",
+        "displayName": "Campus Blue",
+        "canonical": "oklch(0.5 0.11 242)",
+        "tonalRamp": [
+          "oklch(0.15 0.061 242)",
+          "oklch(0.27 0.088 242)",
+          "oklch(0.39 0.110 242)",
+          "oklch(0.50 0.110 242)",
+          "oklch(0.62 0.110 242)",
+          "oklch(0.74 0.110 242)",
+          "oklch(0.86 0.088 242)",
+          "oklch(0.95 0.061 242)"
+        ]
+      },
+      "campus-blue-deep": {
+        "role": "primary",
+        "displayName": "Campus Blue Deep",
+        "canonical": "oklch(0.43 0.095 242)",
+        "tonalRamp": [
+          "oklch(0.15 0.052 242)",
+          "oklch(0.27 0.076 242)",
+          "oklch(0.39 0.095 242)",
+          "oklch(0.50 0.095 242)",
+          "oklch(0.62 0.095 242)",
+          "oklch(0.74 0.095 242)",
+          "oklch(0.86 0.076 242)",
+          "oklch(0.95 0.052 242)"
+        ]
+      },
+      "sky-blue": {
+        "role": "primary",
+        "displayName": "Sky Blue",
+        "canonical": "#33B0EB",
+        "tonalRamp": [
+          "oklch(0.15 0.066 235)",
+          "oklch(0.27 0.096 235)",
+          "oklch(0.39 0.120 235)",
+          "oklch(0.50 0.120 235)",
+          "oklch(0.62 0.120 235)",
+          "oklch(0.74 0.120 235)",
+          "oklch(0.86 0.096 235)",
+          "oklch(0.95 0.066 235)"
+        ]
+      },
+      "welcome-tint": {
+        "role": "primary",
+        "displayName": "Welcome Tint",
+        "canonical": "oklch(0.935 0.033 232)",
+        "tonalRamp": [
+          "oklch(0.15 0.018 232)",
+          "oklch(0.27 0.026 232)",
+          "oklch(0.39 0.033 232)",
+          "oklch(0.50 0.033 232)",
+          "oklch(0.62 0.033 232)",
+          "oklch(0.74 0.033 232)",
+          "oklch(0.86 0.026 232)",
+          "oklch(0.95 0.018 232)"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "oklch(0.24 0.035 250)",
+        "tonalRamp": [
+          "oklch(0.15 0.019 250)",
+          "oklch(0.27 0.028 250)",
+          "oklch(0.39 0.035 250)",
+          "oklch(0.50 0.035 250)",
+          "oklch(0.62 0.035 250)",
+          "oklch(0.74 0.035 250)",
+          "oklch(0.86 0.028 250)",
+          "oklch(0.95 0.019 250)"
+        ]
+      },
+      "night-ink-soft": {
+        "role": "neutral",
+        "displayName": "Night Ink Soft",
+        "canonical": "oklch(0.42 0.04 250)",
+        "tonalRamp": [
+          "oklch(0.15 0.022 250)",
+          "oklch(0.27 0.032 250)",
+          "oklch(0.39 0.040 250)",
+          "oklch(0.50 0.040 250)",
+          "oklch(0.62 0.040 250)",
+          "oklch(0.74 0.040 250)",
+          "oklch(0.86 0.032 250)",
+          "oklch(0.95 0.022 250)"
+        ]
+      },
+      "morning-canvas": {
+        "role": "neutral",
+        "displayName": "Morning Canvas",
+        "canonical": "oklch(0.953 0.009 240)",
+        "tonalRamp": [
+          "oklch(0.15 0.005 240)",
+          "oklch(0.27 0.007 240)",
+          "oklch(0.39 0.009 240)",
+          "oklch(0.50 0.009 240)",
+          "oklch(0.62 0.009 240)",
+          "oklch(0.74 0.009 240)",
+          "oklch(0.86 0.007 240)",
+          "oklch(0.95 0.005 240)"
+        ]
+      },
+      "linen-shade": {
+        "role": "neutral",
+        "displayName": "Linen Shade",
+        "canonical": "oklch(0.972 0.007 240)",
+        "tonalRamp": [
+          "oklch(0.15 0.004 240)",
+          "oklch(0.27 0.006 240)",
+          "oklch(0.39 0.007 240)",
+          "oklch(0.50 0.007 240)",
+          "oklch(0.62 0.007 240)",
+          "oklch(0.74 0.007 240)",
+          "oklch(0.86 0.006 240)",
+          "oklch(0.95 0.004 240)"
+        ]
+      },
+      "linen": {
+        "role": "neutral",
+        "displayName": "Linen",
+        "canonical": "oklch(0.993 0.003 240)",
+        "tonalRamp": [
+          "oklch(0.15 0.002 240)",
+          "oklch(0.27 0.002 240)",
+          "oklch(0.39 0.003 240)",
+          "oklch(0.50 0.003 240)",
+          "oklch(0.62 0.003 240)",
+          "oklch(0.74 0.003 240)",
+          "oklch(0.86 0.002 240)",
+          "oklch(0.95 0.002 240)"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(0.9 0.014 240)",
+        "tonalRamp": [
+          "oklch(0.15 0.008 240)",
+          "oklch(0.27 0.011 240)",
+          "oklch(0.39 0.014 240)",
+          "oklch(0.50 0.014 240)",
+          "oklch(0.62 0.014 240)",
+          "oklch(0.74 0.014 240)",
+          "oklch(0.86 0.011 240)",
+          "oklch(0.95 0.008 240)"
+        ]
+      },
+      "field-edge": {
+        "role": "neutral",
+        "displayName": "Field Edge",
+        "canonical": "oklch(0.62 0.03 245)",
+        "tonalRamp": [
+          "oklch(0.15 0.017 245)",
+          "oklch(0.27 0.024 245)",
+          "oklch(0.39 0.030 245)",
+          "oklch(0.50 0.030 245)",
+          "oklch(0.62 0.030 245)",
+          "oklch(0.74 0.030 245)",
+          "oklch(0.86 0.024 245)",
+          "oklch(0.95 0.017 245)"
+        ]
+      },
+      "night-canvas": {
+        "role": "neutral",
+        "displayName": "Night Canvas",
+        "canonical": "#0F1622",
+        "tonalRamp": [
+          "oklch(0.15 0.014 260)",
+          "oklch(0.27 0.020 260)",
+          "oklch(0.39 0.025 260)",
+          "oklch(0.50 0.025 260)",
+          "oklch(0.62 0.025 260)",
+          "oklch(0.74 0.025 260)",
+          "oklch(0.86 0.020 260)",
+          "oklch(0.95 0.014 260)"
+        ]
+      },
+      "night-surface": {
+        "role": "neutral",
+        "displayName": "Night Surface",
+        "canonical": "#171F2E",
+        "tonalRamp": [
+          "oklch(0.15 0.015 262)",
+          "oklch(0.27 0.022 262)",
+          "oklch(0.39 0.028 262)",
+          "oklch(0.50 0.028 262)",
+          "oklch(0.62 0.028 262)",
+          "oklch(0.74 0.028 262)",
+          "oklch(0.86 0.022 262)",
+          "oklch(0.95 0.015 262)"
+        ]
+      },
+      "pending-fill": {
+        "role": "status",
+        "displayName": "Pending Fill",
+        "canonical": "oklch(0.955 0.05 88)",
+        "tonalRamp": [
+          "oklch(0.15 0.028 88)",
+          "oklch(0.27 0.040 88)",
+          "oklch(0.39 0.050 88)",
+          "oklch(0.50 0.050 88)",
+          "oklch(0.62 0.050 88)",
+          "oklch(0.74 0.050 88)",
+          "oklch(0.86 0.040 88)",
+          "oklch(0.95 0.028 88)"
+        ]
+      },
+      "pending-text": {
+        "role": "status",
+        "displayName": "Pending Text",
+        "canonical": "oklch(0.42 0.09 62)",
+        "tonalRamp": [
+          "oklch(0.15 0.050 62)",
+          "oklch(0.27 0.072 62)",
+          "oklch(0.39 0.090 62)",
+          "oklch(0.50 0.090 62)",
+          "oklch(0.62 0.090 62)",
+          "oklch(0.74 0.090 62)",
+          "oklch(0.86 0.072 62)",
+          "oklch(0.95 0.050 62)"
+        ]
+      },
+      "accepted-fill": {
+        "role": "status",
+        "displayName": "Accepted Fill",
+        "canonical": "oklch(0.952 0.042 157)",
+        "tonalRamp": [
+          "oklch(0.15 0.023 157)",
+          "oklch(0.27 0.034 157)",
+          "oklch(0.39 0.042 157)",
+          "oklch(0.50 0.042 157)",
+          "oklch(0.62 0.042 157)",
+          "oklch(0.74 0.042 157)",
+          "oklch(0.86 0.034 157)",
+          "oklch(0.95 0.023 157)"
+        ]
+      },
+      "accepted-text": {
+        "role": "status",
+        "displayName": "Accepted Text",
+        "canonical": "oklch(0.39 0.09 156)",
+        "tonalRamp": [
+          "oklch(0.15 0.050 156)",
+          "oklch(0.27 0.072 156)",
+          "oklch(0.39 0.090 156)",
+          "oklch(0.50 0.090 156)",
+          "oklch(0.62 0.090 156)",
+          "oklch(0.74 0.090 156)",
+          "oklch(0.86 0.072 156)",
+          "oklch(0.95 0.050 156)"
+        ]
+      },
+      "rejected-fill": {
+        "role": "status",
+        "displayName": "Rejected Fill",
+        "canonical": "oklch(0.953 0.024 20)",
+        "tonalRamp": [
+          "oklch(0.15 0.013 20)",
+          "oklch(0.27 0.019 20)",
+          "oklch(0.39 0.024 20)",
+          "oklch(0.50 0.024 20)",
+          "oklch(0.62 0.024 20)",
+          "oklch(0.74 0.024 20)",
+          "oklch(0.86 0.019 20)",
+          "oklch(0.95 0.013 20)"
+        ]
+      },
+      "rejected-text": {
+        "role": "status",
+        "displayName": "Rejected Text",
+        "canonical": "oklch(0.43 0.15 27)",
+        "tonalRamp": [
+          "oklch(0.15 0.083 27)",
+          "oklch(0.27 0.120 27)",
+          "oklch(0.39 0.150 27)",
+          "oklch(0.50 0.150 27)",
+          "oklch(0.62 0.150 27)",
+          "oklch(0.74 0.150 27)",
+          "oklch(0.86 0.120 27)",
+          "oklch(0.95 0.083 27)"
+        ]
+      },
+      "info-fill": {
+        "role": "status",
+        "displayName": "Info Fill",
+        "canonical": "oklch(0.95 0.028 236)",
+        "tonalRamp": [
+          "oklch(0.15 0.015 236)",
+          "oklch(0.27 0.022 236)",
+          "oklch(0.39 0.028 236)",
+          "oklch(0.50 0.028 236)",
+          "oklch(0.62 0.028 236)",
+          "oklch(0.74 0.028 236)",
+          "oklch(0.86 0.022 236)",
+          "oklch(0.95 0.015 236)"
+        ]
+      },
+      "info-text": {
+        "role": "status",
+        "displayName": "Info Text",
+        "canonical": "oklch(0.4 0.095 244)",
+        "tonalRamp": [
+          "oklch(0.15 0.052 244)",
+          "oklch(0.27 0.076 244)",
+          "oklch(0.39 0.095 244)",
+          "oklch(0.50 0.095 244)",
+          "oklch(0.62 0.095 244)",
+          "oklch(0.74 0.095 244)",
+          "oklch(0.86 0.076 244)",
+          "oklch(0.95 0.052 244)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Landing hero only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page h1."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section and card headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Text and form values."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, table headers, badges."
+      }
+    },
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0 1px 2px rgb(18 32 47 / 0.06), 0 8px 24px -16px rgb(18 32 47 / 0.18)",
+        "purpose": "Every .surface in light mode."
+      },
+      {
+        "name": "primary-action",
+        "value": "0 1px 2px rgb(10 40 70 / 0.2), 0 6px 14px -6px rgb(10 107 163 / 0.5)",
+        "purpose": "Primary buttons."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Button state changes, 180ms."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action on a screen.",
+      "html": "<button class=\"ds-btn-primary\">Book a room</button>",
+      "css": ".ds-btn-primary{font-family:'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif;font-weight:600;font-size:1rem;line-height:1.25;border:0;border-radius:12px;padding:12px 20px;cursor:pointer;background:oklch(0.5 0.11 242);color:#fff;box-shadow:0 1px 2px rgb(10 40 70/.2),0 6px 14px -6px rgb(10 107 163/.5);transition:background-color 180ms,transform 180ms}.ds-btn-primary:hover{background:oklch(0.43 0.095 242);transform:translateY(-1px)}.ds-btn-primary:active{transform:none}.ds-btn-primary:focus-visible{outline:3px solid #33b0eb;outline-offset:3px}"
+    },
+    {
+      "name": "Ghost button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Cancel and paging.",
+      "html": "<button class=\"ds-btn-ghost\">Cancel</button>",
+      "css": ".ds-btn-ghost{font-family:'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif;font-weight:600;font-size:1rem;line-height:1.25;border:0;border-radius:12px;padding:12px 20px;cursor:pointer;background:transparent;color:oklch(0.24 0.035 250);box-shadow:inset 0 0 0 1.5px rgb(18 32 47/.22)}.ds-btn-ghost:hover{background:rgb(18 32 47/.06)}.ds-btn-ghost:active{background:rgb(18 32 47/.1)}.ds-btn-ghost:focus-visible{outline:3px solid #33b0eb;outline-offset:3px}"
+    },
+    {
+      "name": "Text input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labelled field.",
+      "html": "<label class=\"ds-field\">Registration number<input type=\"text\"></label>",
+      "css": ".ds-field{font-family:'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif;display:block;font-size:.875rem;font-weight:600;color:oklch(0.24 0.035 250)}.ds-field input{display:block;width:100%;min-height:44px;margin-top:4px;padding:0 12px;border:1px solid oklch(0.62 0.03 245);border-radius:8px;background:oklch(0.993 0.003 240);color:oklch(0.24 0.035 250);font:400 1rem inherit}.ds-field input:focus-visible{outline:3px solid #0a6ba3;outline-offset:2px}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "surface",
+      "description": "The container for every block in the app.",
+      "html": "<section class=\"ds-surface\"><h2>Your details</h2><p>Registration number CS/0001/22</p></section>",
+      "css": ".ds-surface{font-family:'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif;color:oklch(0.24 0.035 250);background:oklch(0.993 0.003 240);border:1px solid oklch(0.9 0.014 240);border-radius:16px;padding:24px;box-shadow:0 1px 2px rgb(18 32 47/.06),0 8px 24px -16px rgb(18 32 47/.18)}.ds-surface h2{margin:0 0 8px;font-family:'Bricolage Grotesque',ui-sans-serif,sans-serif;font-size:1.125rem}.ds-surface p{margin:0}"
+    },
+    {
+      "name": "Pending badge",
+      "kind": "chip",
+      "refersTo": "badge-pending",
+      "description": "Waiting on someone.",
+      "html": "<span class=\"ds-badge-pending\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 7v5l3 2\"/></svg>Pending</span>",
+      "css": ".ds-badge-pending{font-family:'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;gap:6px;border:1px solid oklch(0.83 0.1 80);border-radius:9999px;padding:2px 10px 2px 8px;background:oklch(0.955 0.05 88);color:oklch(0.42 0.09 62);font-size:.875rem;font-weight:600}"
+    },
+    {
+      "name": "Accepted badge",
+      "kind": "chip",
+      "refersTo": "badge-accepted",
+      "description": "Accepted, or a free room.",
+      "html": "<span class=\"ds-badge-accepted\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 12.5l2.5 2.5L16 9.5\"/></svg>Accepted</span>",
+      "css": ".ds-badge-accepted{font-family:'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;gap:6px;border:1px solid oklch(0.82 0.09 155);border-radius:9999px;padding:2px 10px 2px 8px;background:oklch(0.952 0.042 157);color:oklch(0.39 0.09 156);font-size:.875rem;font-weight:600}"
+    },
+    {
+      "name": "Rejected badge",
+      "kind": "chip",
+      "refersTo": "badge-rejected",
+      "description": "Rejected, or a problem to fix.",
+      "html": "<span class=\"ds-badge-rejected\"><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg>Rejected</span>",
+      "css": ".ds-badge-rejected{font-family:'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;gap:6px;border:1px solid oklch(0.83 0.08 22);border-radius:9999px;padding:2px 10px 2px 8px;background:oklch(0.953 0.024 20);color:oklch(0.43 0.15 27);font-size:.875rem;font-weight:600}"
+    },
+    {
+      "name": "Sidebar navigation",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Current page is a solid blue block.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Dashboard</a><a href=\"#\">Book a room</a></nav>",
+      "css": ".ds-nav{font-family:'Hanken Grotesk',ui-sans-serif,system-ui,sans-serif;width:190px;background:oklch(0.993 0.003 240);padding:8px}.ds-nav a{display:block;padding:10px 12px;border-radius:8px;color:oklch(0.24 0.035 250);font-size:.875rem;text-decoration:none}.ds-nav a:hover{background:oklch(0.935 0.033 232)}.ds-nav a[aria-current=page]{background:oklch(0.5 0.11 242);color:#fff;font-weight:600}.ds-nav a:focus-visible{outline:3px solid #0a6ba3;outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Front Desk",
+    "overview": "UHB behaves like a good hostel front desk. It greets you, tells you where your request stands and points to the next step. The character is warm and welcoming. The warmth comes from plain, human wording, generous room around things and soft rounded surfaces. The palette itself stays cool and quiet so that status colour is easy to read.\n\nStudents visit during application periods, often anxious about the outcome. Staff work through queues. Both get the same calm room: a tinted canvas, near-white cards, one blue for doing things and a small, fixed set of colours for how things stand.",
+    "keyCharacteristics": [
+      "One blue for actions and for the current place.",
+      "Three tonal layers in light mode, separated by hairlines.",
+      "Every status carries a label, an icon and a colour.",
+      "Display type for headings, a plain grotesque for everything else.",
+      "Light and dark themes share structure; each has its own values."
+    ],
+    "rules": [
+      {
+        "name": "The One Blue Rule",
+        "body": "If it is blue, you can press it or you are there. Do not use blue as decoration inside the app.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Layers Rule",
+        "body": "Light mode goes canvas, then Linen card, then Linen Shade inside the card. Do not use pure white or a flat gray.",
+        "section": "colors"
+      },
+      {
+        "name": "The Said Twice Rule",
+        "body": "A status is never colour alone. It has words and an icon.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "Headings are sentence case in the display font. No all-caps headings.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "**Do** say where a request stands and what happens next on every screen that shows one.",
+      "**Do** use the tokens in `src/styles.css`; add a `dark:` partner whenever you set a text or background colour.",
+      "**Do** keep statuses to the five tones.",
+      "**Do** write intros that add something the heading does not."
+    ],
+    "donts": [
+      "**Don't** use all-caps headings.",
+      "**Don't** add filler welcome text.",
+      "**Don't** use `sky-blue` for text or buttons in light mode; it fails contrast.",
+      "**Don't** show a status as coloured text alone."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "3d9f2a90c7ce19fd9976bbad805ab087cf557e522234914153e3c0582ce8eb76"
+  }
+}

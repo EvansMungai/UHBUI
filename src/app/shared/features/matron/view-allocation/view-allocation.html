@@ -29,7 +29,7 @@
     }
     @else if (application(); as application) {
     <article class="surface overflow-hidden" aria-labelledby="applicant">
-        <header class="border-b border-ink/10 p-6 dark:border-white/10">
+        <header class="border-b border-line p-6 dark:border-white/10">
             <p class="text-sm text-ink-soft dark:text-slate-300">{{ application.applicationPeriod }}</p>
             <h1 #heading id="applicant" tabindex="-1" class="font-display text-2xl font-bold tracking-tight wrap-anywhere">
                 {{ studentName() || application.registrationNo }}
@@ -51,11 +51,17 @@
                 </div>
                 <div>
                     <dt class="text-sm text-ink-soft dark:text-slate-300">Current room</dt>
-                    <dd class="font-semibold">{{ application.roomNo || 'Not assigned' }}</dd>
+                    <dd class="font-semibold">
+                        @if (application.roomNo) {
+                        {{ application.roomNo }}
+                        } @else {
+                        <app-status-badge tone="pending">Not assigned</app-status-badge>
+                        }
+                    </dd>
                 </div>
             </dl>
             @if (sharedWith().length) {
-            <p role="alert" class="mt-3 font-semibold text-red-700 dark:text-red-300">
+            <p role="alert" class="tone-rejected mt-4 rounded-lg border p-3 font-semibold">
                 Room {{ application.roomNo }} is also held by {{ sharedWith()[0].registrationNo }} for this period.
             </p>
             }
@@ -63,7 +69,7 @@
 
         <div class="p-6">
             <h2 class="font-display text-lg font-bold">Placement needs</h2>
-            <dl class="mt-2 divide-y divide-ink/10 dark:divide-white/10">
+            <dl class="mt-2 divide-y divide-line dark:divide-white/10">
                 @for (item of placementAnswers(application); track item.question) {
                 <div class="py-3">
                     <dt class="text-sm text-ink-soft dark:text-slate-300">{{ item.question }}</dt>
@@ -113,8 +119,12 @@
         } @else if (blocked()) {
         <p role="alert" class="mt-2">{{ blocked() }}</p>
         } @else {
-        <p class="mt-1 text-ink-soft dark:text-slate-300">
-            {{ freeRooms().length }} free in {{ application.preferredHostel }} for this period{{ takenCount() ? ', ' + takenCount() + ' already taken' : '' }}.
+        <p class="mt-1 text-ink-soft dark:text-slate-300">Rooms in {{ application.preferredHostel }} for this period:</p>
+        <p class="mt-2 flex flex-wrap gap-2">
+            <app-status-badge [tone]="freeRooms().length ? 'accepted' : 'rejected'">{{ freeRooms().length }} free</app-status-badge>
+            @if (takenCount()) {
+            <app-status-badge tone="neutral">{{ takenCount() }} already taken</app-status-badge>
+            }
         </p>
 
         @if (saveError()) {
@@ -127,7 +137,7 @@
                 <legend class="sr-only">Room</legend>
                 <div class="grid grid-cols-[repeat(auto-fill,minmax(8rem,1fr))] gap-2">
                     @for (room of freeRooms(); track room.roomNo) {
-                    <label class="flex min-h-11 items-center gap-3 rounded-lg border border-ink/30 px-3 py-2 font-semibold has-checked:border-accent-strong has-checked:bg-secondary dark:border-white/30 dark:has-checked:border-accent dark:has-checked:bg-accent/20">
+                    <label class="flex min-h-11 items-center gap-3 rounded-lg border border-line-strong px-3 py-2 font-semibold has-checked:border-accent-strong has-checked:bg-secondary dark:border-white/30 dark:has-checked:border-accent dark:has-checked:bg-accent/20">
                         <input type="radio" [formField]="roomForm.roomNo" [value]="room.roomNo" class="size-4 shrink-0 accent-accent-strong" />
                         <span class="min-w-0 wrap-anywhere">{{ room.roomNo }}</span>
                     </label>
@@ -144,7 +154,7 @@
         }
 
         @if (confirming()) {
-        <div class="mt-4 rounded-lg border border-ink/20 bg-canvas p-4 dark:border-white/20 dark:bg-white/5">
+        <div class="mt-4 rounded-lg border border-line bg-sunken p-4 dark:border-white/20 dark:bg-white/5">
             <p class="wrap-anywhere">
                 @if (application.roomNo) {
                 Move <strong>{{ studentName() || application.registrationNo }}</strong> ({{ application.registrationNo }})

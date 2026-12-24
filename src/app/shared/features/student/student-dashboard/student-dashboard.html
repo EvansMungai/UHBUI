@@ -72,7 +72,7 @@
     </section>
     }
     @else if (needsRegistration()) {
-    <section class="rounded-2xl border border-accent/50 bg-secondary p-6 sm:p-8 dark:border-accent/30 dark:bg-accent/10">
+    <section class="rounded-2xl border border-accent-strong/30 bg-secondary p-6 sm:p-8 dark:border-accent/30 dark:bg-accent/10">
         <h2 class="font-display text-2xl font-bold tracking-tight">Finish your registration</h2>
         <p class="mt-2 mb-5 max-w-prose">We don't have your student details yet.</p>
         <a routerLink="/uhb/student/register" class="btn-primary">Add your details</a>
@@ -85,7 +85,7 @@
     </section>
     }
     @else {
-    <section class="rounded-2xl border border-accent/50 bg-secondary p-6 sm:p-8 dark:border-accent/30 dark:bg-accent/10">
+    <section class="rounded-2xl border border-accent-strong/30 bg-secondary p-6 sm:p-8 dark:border-accent/30 dark:bg-accent/10">
         <h2 class="font-display text-2xl font-bold tracking-tight">No application yet</h2>
         <p class="mt-2 max-w-prose">You haven't applied for a room.</p>
         @if (isRegistered()) {

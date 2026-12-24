@@ -5,6 +5,7 @@ import { ApplicationData } from '../../../../core/models/application';
 import { environment } from '../../../../../environments/environment';
 import { isNotFoundError, loadErrorMessage, REQUEST_TIMEOUT_MS } from '../../../../core/utils/application-status';
 import { allocationQueue, AllocationTab } from '../../../../core/utils/allocations';
+import { StatusBadge } from '../../../components/status-badge/status-badge';
 
 const PAGE_SIZE = 20;
 const TABS: { id: AllocationTab; label: string }[] = [
@@ -13,7 +14,7 @@ const TABS: { id: AllocationTab; label: string }[] = [
 ];
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, StatusBadge],
   selector: 'app-review-allocations',
   styleUrl: './review-allocations.css',
   templateUrl: './review-allocations.html',

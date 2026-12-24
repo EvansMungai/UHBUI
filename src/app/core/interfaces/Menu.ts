@@ -20,8 +20,8 @@ export const MENU_CONFIGS: Record<string, MenuConfig> = {
                 title: '',
                 items: [
                     { label: 'Dashboard', link: '/uhb/student' },
-                    { label: 'Book a Room', link: '/uhb/student/booking' },
-                    { label: 'My Applications', link: '/uhb/student/application-details' }
+                    { label: 'Book a room', link: '/uhb/student/booking' },
+                    { label: 'My applications', link: '/uhb/student/application-details' }
                 ]
             }
         ],
@@ -40,7 +40,7 @@ export const MENU_CONFIGS: Record<string, MenuConfig> = {
                 title: '',
                 items: [
                     { label: 'Dashboard', link: '/uhb/housekeeper' },
-                    { label: 'Successful Applications', link: '/uhb/housekeeper/successful-applications' },
+                    { label: 'Successful applications', link: '/uhb/housekeeper/successful-applications' },
                 ]
             }
         ],
@@ -59,7 +59,7 @@ export const MENU_CONFIGS: Record<string, MenuConfig> = {
                 title: '',
                 items: [
                     { label: 'Dashboard', link: '/uhb/matron' },
-                    { label: 'Allocated Rooms', link: '/uhb/matron/allocated-rooms' },
+                    { label: 'Allocated rooms', link: '/uhb/matron/allocated-rooms' },
                 ]
             }
         ],
